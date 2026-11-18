@@ -2327,6 +2327,8 @@ function renderLockGate(){
   </div></div>`;
 }
 function kpi(ic,lab,val,delta,dir){return `<div class="card kpi"><div class="lab">${ic} ${lab}</div><div class="val">${val}</div><div class="delta ${dir==='down'?'down':'up'}">${dir==='down'?'▾':'▴'} ${delta}</div></div>`;}
+/* KPI clicável: abre a lista de clientes daquele número (ligações atendidas / reuniões / perdidos) */
+function kpiC(ic,lab,val,delta,dir,onclick){return `<div class="card kpi" role="button" tabindex="0" title="Clique para ver os clientes" style="cursor:pointer" onclick="${onclick}"><div class="lab">${ic} ${lab} <span style="opacity:.55;font-size:11px">🔎 ver</span></div><div class="val">${val}</div><div class="delta ${dir==='down'?'down':'up'}">${dir==='down'?'▾':'▴'} ${delta}</div></div>`;}
 
 /* ===== PAINEL COMERCIAL ===== */
 function firstSteps(){
@@ -6654,6 +6656,8 @@ function vRelatorio(){
   var pctAns=callsDone?Math.round(callsAnswered/callsDone*100):0;
   var reunioesP=leadsAll.filter(function(l){return l.reuniaoData&&l.reuniaoData>=from&&l.reuniaoData<=to;}).length;
   var ganhosP=leadsAll.filter(function(l){return l.won===true||l.estagio==='ganho';}).length;
+  var _dLoss=function(ms){return ms?new Date(ms).toISOString().slice(0,10):'';};
+  var perdidosP=leadsAll.filter(function(l){if(l.estagio!=='perdido')return false;var d=_dLoss(l.lostAt)||_dLoss(l.movedAt)||_dLoss(l.criadoEm);return !d||(d>=from&&d<=to);}).length;
   var nSdr=(_scoped?_selS:sellers).filter(function(s){return (s.papel||'').toLowerCase()==='sdr';}).length;
   var metaCallsTeam=META_LIG_SDR*Math.max(1,bizN)*Math.max(1,nSdr);
   var pctCalls=Math.round(callsDone/metaCallsTeam*100);
@@ -6694,8 +6698,9 @@ function vRelatorio(){
      ${kpi("⚡","Atividades executadas",totalDone,"no período",totalDone>0?"up":"down")}
      ${metaAtivTeam?kpi("🎯","Meta de atividades (SDR)",sdrActDone,"meta "+metaAtivTeam+" · "+pctAtiv+"%",pctAtiv>=100?"up":"down"):''}
      ${kpi("📞","Ligações feitas",callsDone,"meta "+metaCallsTeam+" · "+pctCalls+"%",pctCalls>=100?"up":"down")}
-     ${kpi("✅","Ligações atendidas",callsAnswered,pctAns+"% atendidas · "+(callsDone-callsAnswered)+" não",callsAnswered>0?"up":"down")}
-     ${kpi("🤝","Reuniões agendadas",reunioesP,"no período","up")}
+     ${kpiC("✅","Ligações atendidas",callsAnswered,pctAns+"% atendidas · "+(callsDone-callsAnswered)+" não",callsAnswered>0?"up":"down","relDrill('atendidas')")}
+     ${kpiC("🤝","Reuniões agendadas",reunioesP,"no período","up","relDrill('reunioes')")}
+     ${kpiC("❌","Leads perdidos",perdidosP,"no período",perdidosP?"down":"up","relDrill('perdidos')")}
      ${kpi("🗂️","Leads ativos no CRM",ativos.length,ganhosP+" ganho(s)","up")}
      ${kpi("⏳","Atividades a vencer",pendingTotal,"em aberto",pendingTotal?"down":"up")}
    </div>
@@ -6718,6 +6723,46 @@ function vRelatorio(){
        ${reps.sort((a,b)=>b.date<a.date?-1:1).map(r=>`<tr><td><b>${esc(r.sellerName||r.seller)}</b></td><td class="mut">${esc(r.role||'')}</td><td>${(r.date||'').split("-").reverse().join("/")}</td><td>${r.ligFeitas||0}</td><td>${r.ligAtend||0}</td><td>${r.resultado||0}</td><td class="mut" style="font-size:12px">${esc(r.motivo||'—')}</td></tr>`).join("")}
      </tbody></table>`:'<p class="mut" style="font-size:13px">Nenhum fechamento de dia informado no período.</p>'}
    </div>`;
+}
+/* Abre a lista de CLIENTES por trás de um número do relatório; clicar no nome leva pro lead no CRM.
+   Usa o MESMO período/filtro (REL_FROM/REL_TO/REL_ROLE/REL_PERSON) que o relatório está mostrando. */
+function relDrill(kind){
+  var today=new Date().toISOString().slice(0,10);
+  var from=REL_FROM||today,to=REL_TO||today;
+  var sellers=DB.get(T(),"sellers");
+  var _selS=sellers.filter(function(s){if(REL_ROLE&&(s.papel||'').toLowerCase()!==REL_ROLE.toLowerCase())return false;if(REL_PERSON&&s.id!==REL_PERSON)return false;return true;});
+  var _scoped=!!(REL_ROLE||REL_PERSON);
+  var _ownset=new Set(_selS.map(function(s){return s.id;}));
+  var _inScope=function(owner){return !_scoped||_ownset.has(owner);};
+  var leads=DB.get(T(),"leads").filter(function(l){return !l.deleted;});
+  var leadById={};leads.forEach(function(l){leadById[l.id]=l;});
+  var _d=function(ms){return ms?new Date(ms).toISOString().slice(0,10):'';};
+  var items=[],title='',extra=function(){return '';};
+  if(kind==='atendidas'){
+    title='✅ Ligações atendidas';
+    var acts=DB.get(T(),"activities").filter(function(a){return a.done&&a.tipo==='ligação'&&a.atendida===true&&(a.doneDate||a.data)>=from&&(a.doneDate||a.data)<=to&&_inScope(a.owner);});
+    var seen={};acts.forEach(function(a){var l=leadById[a.leadId];if(l&&!seen[l.id]){seen[l.id]=1;items.push(l);}});
+  }else if(kind==='reunioes'){
+    title='🤝 Reuniões agendadas';
+    items=leads.filter(function(l){return l.reuniaoData&&l.reuniaoData>=from&&l.reuniaoData<=to&&_inScope(l.owner);});
+    extra=function(l){return l.reuniaoData?' · 📅 '+l.reuniaoData.split('-').reverse().join('/')+(l.reuniaoHora?' '+l.reuniaoHora:''):'';};
+  }else if(kind==='perdidos'){
+    title='❌ Leads perdidos';
+    items=leads.filter(function(l){if(l.estagio!=='perdido'||!_inScope(l.owner))return false;var d=_d(l.lostAt)||_d(l.movedAt)||_d(l.criadoEm);return !d||(d>=from&&d<=to);});
+    extra=function(l){return (l.lossReason?' · '+esc(l.lossReason):'')+(l.lostAt?' · '+_d(l.lostAt).split('-').reverse().join('/'):'');};
+  }
+  var per=from.split('-').reverse().join('/')+(from!==to?' a '+to.split('-').reverse().join('/'):'');
+  var html='<h3 style="margin:0 0 4px">'+title+' <span class="mut" style="font-weight:600">('+items.length+')</span></h3>'
+    +'<p class="mut" style="margin:0 0 12px;font-size:12.5px">Período: '+per+'. Clique no cliente pra abrir o lead.</p>';
+  if(!items.length){
+    html+='<p class="mut" style="font-size:13px">Nenhum cliente neste período.</p>';
+  }else{
+    html+='<div style="display:flex;flex-direction:column;gap:7px;max-height:60vh;overflow:auto">'
+      +items.map(function(l){return '<button class="btn ghost" style="width:100%;text-align:left;justify-content:flex-start;align-items:flex-start;flex-direction:column;gap:2px;padding:10px 12px" onclick="closeModal();leadDetail(\''+l.id+'\')"><span style="display:block;font-weight:800;font-size:14px">'+esc(l.nome)+'</span><span class="mut" style="display:block;font-size:11.5px">'+esc(sellerName(l.owner))+extra(l)+'</span></button>';}).join('')
+      +'</div>';
+  }
+  html+='<div style="margin-top:12px"><button class="btn sm ghost" onclick="closeModal()">Fechar</button></div>';
+  openModal(html);
 }
 /* ===== PERFORMANCE / METAS / FIDELIDADE / RECORRÊNCIA ===== */
 function vPerf(){
