@@ -4,7 +4,7 @@
    Isto para 95% das pessoas e robôs/IA comuns, e AVISA quando alguém tenta. */
 (function(){
   var SB_URL="https://peqwcrkcgzbpfvrwcwlo.supabase.co";
-  var SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBlcXdjcmtjZ3picGZ2cndjd2xvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMjczOTUsImV4cCI6MjA5NjgwMzM5NX0.ub2cInuad6_27oGPrUtq14hgvuYo8mAF7nAdOnVYVpE";
+  var SB_KEY="sb_publishable_bZ6jCXJk-vRykULeRM81TQ_y22dpquj";
   var _t=(document.title||location.pathname);
   var PAGE=_t.indexOf('·')>=0 ? _t.split('·').pop().trim() : _t.trim();
   var last={};
