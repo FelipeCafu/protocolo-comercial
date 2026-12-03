@@ -711,7 +711,7 @@ const DB={
 const SB_URL="https://peqwcrkcgzbpfvrwcwlo.supabase.co";
 const SB_KEY="sb_publishable_bZ6jCXJk-vRykULeRM81TQ_y22dpquj";
 const SYNC_COLS=["funnels","products","sellers","leads","activities","history","members","cadences","quizBank","coupons","goals","alerts","quizPass","quizHistory","objMatrix","trainCommit","base","accounts","diagnosticos","cirurgias","pacientes","vtrain","mentions","dailyReports"];
-let sb=null,CLOUD_ON=false,CLOUD_SYNCED={};
+let sb=null,CLOUD_ON=false,CLOUD_SYNCED={},CLOUD_SYNCING={};
 function initCloud(){try{if(window.supabase){sb=window.supabase.createClient(SB_URL,SB_KEY);CLOUD_ON=true;}}catch(e){CLOUD_ON=false;console.warn("cloud off",e);}}
 /* BLINDAGEM: salva por REGISTRO (merge por id), ninguem apaga o dado do outro. Fallback seguro. */
 var _pushQ={};
@@ -762,11 +762,19 @@ async function cloudPull(t){if(!CLOUD_ON)return false;try{const r=await sb.from(
 async function cloudPushAll(t){if(!CLOUD_ON)return;const rows=SYNC_COLS.map(c=>{const v=localStorage.getItem(DB.key(t,c));return v==null?null:{tenant:t,col:c,data:JSON.parse(v)};}).filter(Boolean);if(!rows.length)return;try{await sb.from("pc_store").upsert(rows,{onConflict:"tenant,col"});}catch(e){console.warn("pushAll",e.message);}}
 async function syncTenant(t){
   if(!CLOUD_ON){setCloudBadge("off");return;}
-  CLOUD_SYNCED[t]=true;setCloudBadge("sync");
-  const res=await cloudPull(t);
-  if(res==="empty"){await cloudPushAll(t);}
-  setCloudBadge(res===false?"off":"on");
-  if(SESSION){if(CURRENT_TENANT===t){renderSidebar();go(CURRENT_VIEW);}else if(!CURRENT_TENANT&&SESSION.tenant==="all"){openConsultoria();}}
+  if(CLOUD_SYNCED[t])return;                  /* já carregado da nuvem */
+  if(CLOUD_SYNCING[t])return CLOUD_SYNCING[t]; /* pull em andamento: chamadas concorrentes compartilham o MESMO pull (não puxa 2x, não marca "pronto" cedo) */
+  setCloudBadge("sync");
+  CLOUD_SYNCING[t]=(async function(){
+    try{
+      const res=await cloudPull(t);
+      if(res==="empty"){await cloudPushAll(t);}
+      CLOUD_SYNCED[t]=true; /* só marca PRONTO depois que os dados chegaram de verdade */
+      setCloudBadge(res===false?"off":"on");
+    }finally{delete CLOUD_SYNCING[t];}
+    if(SESSION){if(CURRENT_TENANT===t){renderSidebar();go(CURRENT_VIEW);}else if(!CURRENT_TENANT&&SESSION.tenant==="all"){openConsultoria();}}
+  })();
+  return CLOUD_SYNCING[t];
 }
 function setCloudBadge(state){const el=document.getElementById("cloudBadge");if(!el)return;
   el.textContent=state==="on"?"☁ salvo":state==="sync"?"☁ …":state==="off"?"⚠ local":"☁";
@@ -2237,7 +2245,7 @@ function activeNav(){
   if(SESSION&&SESSION.role==="ceo")return NAV_CEO;
   return CURRENT_TENANT==="icbari"?NAV_ICB:(CURRENT_TENANT==="b2if"?NAV_B2:NAV);
 }
-function openTenant(tenant){
+async function openTenant(tenant){
   VIEW_AS='gestor';
   if(REAL_SESSION){SESSION=REAL_SESSION;REAL_SESSION=null;} /* ao entrar numa empresa, volta a ser você mesmo */
   CURRENT_TENANT=tenant;applyBrand(BRANDS[tenant].brand);
@@ -2246,8 +2254,17 @@ function openTenant(tenant){
   document.getElementById("searchWrap").style.visibility="visible";
   document.getElementById("bellBtn").classList.remove("hidden"); /* sininho pra TODOS (atividades atrasadas/hoje) */
   document.getElementById("backBtn").classList.toggle("hidden", SESSION.role!=="consultor"&&SESSION.tenant!=="multi");
-  renderSidebar();updateBell();go(SESSION.role==="ceo"?"exec":(["sdr","closer","cs","planejador"].includes(SESSION.role)?"meudia":"painel"));
-  if(!CLOUD_SYNCED[tenant])syncTenant(tenant);
+  renderSidebar();updateBell();
+  var firstView=SESSION.role==="ceo"?"exec":(["sdr","closer","cs","planejador"].includes(SESSION.role)?"meudia":"painel");
+  CURRENT_VIEW=firstView;
+  if(CLOUD_ON&&!CLOUD_SYNCED[tenant]){
+    /* dados ainda não chegaram da nuvem: mostra "carregando" e só desenha a tela real quando terminar (evita CRM/telas aparecerem vazios por um instante) */
+    try{M().innerHTML='<div class="card" style="text-align:center;padding:46px 20px;margin-top:14px"><div style="font-size:30px;margin-bottom:6px">☁️</div><b style="font-size:15px">Carregando '+esc(BRANDS[tenant].name)+'…</b><p class="mut" style="font-size:13px;margin-top:6px">Buscando os dados mais recentes da nuvem.</p></div>';}catch(e){}
+    try{await syncTenant(tenant);}catch(e){}
+    if(CURRENT_TENANT===tenant)go(CURRENT_VIEW); /* garante a tela final; só se a pessoa ainda estiver nesta empresa */
+  }else{
+    go(firstView);
+  }
   try{setTimeout(reminderTick,2600);}catch(e){}
 }
 const canSee=i=>!i.roles||i.roles.includes(SESSION.role);
