@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregáveis da Cúpula</title>
+<meta name="description" content="Mapa completo de entregáveis do mastermind Cúpula por frequência, o papel do Felipe e os níveis, com referência dos melhores masterminds do Brasil e de fora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mapa de entregáveis da Cúpula. Paleta dourada premium; seções por frequência com tabelas; legenda de dono; mobile-first. */
+:root{
+  --bg:#f6f1e7; --surface:#fffdf7; --surface-2:#efe7d6; --ink:#1c160d; --muted:#6b6150;
+  --line:#e3d8c0; --gold:#9a7828; --gold-2:#c9a24b; --gold-soft:#f0e3c4;
+  --voce:#9a7828; --time:#2f74c0; --sis:#2f9e5e;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0a06; --surface:#15110a; --surface-2:#1d1810; --ink:#f3e9d4; --muted:#a99c80; --line:#2a2114;
+  --gold:#dcb968; --gold-2:#e8c877; --gold-soft:#241c10; --voce:#dcb968; --time:#5a9ae0; --sis:#49c07e; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c0a06; --surface:#15110a; --surface-2:#1d1810; --ink:#f3e9d4; --muted:#a99c80; --line:#2a2114;
+  --gold:#dcb968; --gold-2:#e8c877; --gold-soft:#241c10; --voce:#dcb968; --time:#5a9ae0; --sis:#49c07e; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3.8vw,34px);letter-spacing:-.01em}
+p{margin:0 0 14px}
+a{color:var(--gold)}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+nav.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:56px;overflow-x:auto}
+.brandmark{font-family:var(--display);font-weight:700;font-size:16px;white-space:nowrap}
+.brandmark b{color:var(--gold)}
+nav .links{display:flex;gap:16px;margin-left:auto}
+nav .links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:13.5px;white-space:nowrap}
+nav .links a:hover{color:var(--ink)}
+header.head{padding:44px 0 30px;border-bottom:1px solid var(--line)}
+header.head h1{font-size:clamp(30px,5.4vw,46px);font-weight:600;letter-spacing:-.015em;margin-top:14px;max-width:20ch}
+header.head .lead{color:var(--muted);max-width:62ch;margin-top:16px;font-size:clamp(16.5px,2vw,19px)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.owner{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700}
+.d{width:9px;height:9px;border-radius:50%}
+.d.voce{background:var(--voce)} .d.time{background:var(--time)} .d.sis{background:var(--sis)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+.freq-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.freq-h .tag{font-family:var(--body);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));padding:4px 11px;border-radius:999px}
+.freq-h p{color:var(--muted);margin:0;font-size:14.5px}
+.tablewrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--surface-2);font-family:var(--body);font-weight:700;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td b{font-weight:700}
+.tg{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.tg .d{width:8px;height:8px}
+td .ref{color:var(--muted);font-size:12.5px}
+.role{background:linear-gradient(170deg,var(--gold-soft),var(--surface))}
+.grid{display:grid;gap:16px;margin-top:22px}
+@media(min-width:720px){.c2{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{font-size:19px;margin-bottom:8px}
+ul.clean{list-style:none;margin:10px 0 0;padding:0}
+ul.clean li{position:relative;padding:7px 0 7px 24px;border-top:1px solid var(--line);font-size:15px}
+ul.clean li:first-child{border-top:0}
+ul.clean li::before{content:"";position:absolute;left:3px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+ul.no li::before{background:#c0624a}
+.timebox{background:var(--surface);border:1px dashed color-mix(in srgb,var(--gold) 50%,var(--line));border-radius:16px;padding:20px;margin-top:22px}
+.timebox .big{font-family:var(--display);font-size:clamp(20px,3.2vw,27px);font-style:italic;line-height:1.3;margin:0;max-width:34ch}
+.matrix td.y{color:var(--sis);font-weight:800}
+.matrix td.n{color:var(--muted)}
+.foot{padding:30px 0 60px;color:var(--muted);font-size:12.5px}
+.foot .src a{color:var(--muted)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <span class="brandmark">Cúpula <b>· Entregáveis</b></span>
+  <span class="links">
+    <a href="#cadencia">Por frequência</a>
+    <a href="#papel">Seu papel</a>
+    <a href="#niveis">Níveis</a>
+    <a href="#mercado">Mercado</a>
+  </span>
+</div></nav>
+
+<header class="head"><div class="wrap">
+  <span class="eyebrow">Mapa de entregáveis</span>
+  <h1>Tudo que a Cúpula entrega, e quem entrega cada coisa.</h1>
+  <p class="lead">A regra é simples: toda frequência tem entrega, e toda entrega tem um dono claro. O que exige você fica com você. O resto roda no time e no sistema, pra escalar sem te sobrecarregar. Abaixo, o mapa completo, com referência dos melhores masterminds do Brasil e de fora.</p>
+  <div class="legend">
+    <span class="owner"><span class="d voce"></span> Você (Felipe)</span>
+    <span class="owner"><span class="d time"></span> Time (CS e mentores)</span>
+    <span class="owner"><span class="d sis"></span> Sistema (O Protocolo Comercial)</span>
+  </div>
+</div></header>
+
+<section id="cadencia"><div class="wrap">
+  <span class="eyebrow">Entregáveis por frequência</span>
+  <h2 style="margin-top:8px">O ritmo da entrega</h2>
+
+  <div style="margin-top:28px">
+    <div class="freq-h"><span class="tag">Todo dia</span><p>É aqui que a Cúpula vence todo mundo: acompanhamento real, não call solta.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entregável</th><th>O que é</th><th>Dono</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Supervisão dos números</b></td><td>O time olha a produção do time de cada membro no sistema (ligações, cadências, metas) e sinaliza quem precisa de ajuste.</td><td><span class="tg"><span class="d sis"></span>Sistema</span> + <span class="tg"><span class="d time"></span>Time</span></td><td class="ref">Full Sales (sprints diários)</td></tr>
+        <tr><td><b>Follow-up e cobrança</b></td><td>Quem parou de ligar, qual meta ficou pra trás, qual lead esfriou. Cobrança sobre dado, não sobre relato.</td><td><span class="tg"><span class="d time"></span>Time</span></td><td class="ref">Sandler (reforço contínuo)</td></tr>
+        <tr><td><b>Sistema no ar</b></td><td>CRM, cadências, scripts e academia disponíveis o tempo todo pro membro e o time dele.</td><td><span class="tg"><span class="d sis"></span>Sistema</span></td><td class="ref">RAIN, Sales Gravy (biblioteca)</td></tr>
+        <tr><td><b>Grupo com curadoria</b></td><td>Grupo de mensagens ativo, provocado pelo time. Você entra nos momentos certos, não o dia todo.</td><td><span class="tg"><span class="d time"></span>Time</span> + <span class="tg"><span class="d voce"></span>Você</span></td><td class="ref">Pavilion, Staage (grupo de network)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div style="margin-top:30px">
+    <div class="freq-h"><span class="tag">Toda semana</span><p>Quarta de manhã. É o seu momento, o que ninguém mais entrega toda semana.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entregável</th><th>O que é</th><th>Dono</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Aula ao vivo · 9h-10h30</b></td><td>Aula de vendas sua, um tema por semana, com aplicação direta no sistema.</td><td><span class="tg"><span class="d voce"></span>Você</span></td><td class="ref">Sales Gravy, Ivo Brasil (semanal)</td></tr>
+        <tr><td><b>Tira-dúvidas e hot seat · 10h30-12h</b></td><td>O membro traz o caso real dele (objeção, time travado, funil) e sai com o encaminhamento, na frente da turma.</td><td><span class="tg"><span class="d voce"></span>Você</span></td><td class="ref">Highmind, formato hot seat clássico</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div style="margin-top:30px">
+    <div class="freq-h"><span class="tag">Toda quinzena</span><p>Uma clínica prática tocada pelo time, pra não pesar na sua agenda.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entregável</th><th>O que é</th><th>Dono</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Clínica de vendas</b></td><td>Encontro em grupo onde um mentor analisa uma ligação real e o funil de um membro por vez (rotativo, todo mundo tem a vez no ciclo).</td><td><span class="tg"><span class="d time"></span>Time</span></td><td class="ref">Full Sales (15/15), hot seat quinzenal (fora)</td></tr>
+        <tr><td><b>Lembrete de preparo</b></td><td>Quem vai pra clínica recebe aviso dois dias antes pra chegar com o caso pronto.</td><td><span class="tg"><span class="d time"></span>Time</span> + <span class="tg"><span class="d sis"></span>Sistema</span></td><td class="ref">boas práticas de accountability</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div style="margin-top:30px">
+    <div class="freq-h"><span class="tag">Todo mês</span><p>A experiência e o ajuste individual. O jantar é seu, o 1:1 é do time.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entregável</th><th>O que é</th><th>Dono</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Jantar na sua casa</b></td><td>Chef renomado, sua palestra de vendas e networking de dono pra dono, no Lago Norte.</td><td><span class="tg"><span class="d voce"></span>Você</span></td><td class="ref">Mentalidade Master, Pavilion (jantares)</td></tr>
+        <tr><td><b>Encontro individual (1:1)</b></td><td>Cada membro revisa o plano de ação da empresa com o CS, olhando os números do mês.</td><td><span class="tg"><span class="d time"></span>Time</span></td><td class="ref">Ivo Brasil, padrão 1:1 mensal (fora)</td></tr>
+        <tr><td><b>Relatório de evolução</b></td><td>Um retrato mensal dos indicadores do time do membro, pra ver o que mudou.</td><td><span class="tg"><span class="d sis"></span>Sistema</span> + <span class="tg"><span class="d time"></span>Time</span></td><td class="ref">scorecard mensal (fora)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div style="margin-top:30px">
+    <div class="freq-h"><span class="tag">Todo trimestre</span><p>Planejamento e, no Private, você dentro da empresa.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entregável</th><th>O que é</th><th>Dono</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td><b>Revisão de metas do trimestre</b></td><td>A turma revisa números e metas e ajusta a rota pro próximo trimestre.</td><td><span class="tg"><span class="d voce"></span>Você</span> + <span class="tg"><span class="d time"></span>Time</span></td><td class="ref">planejamento trimestral (fora)</td></tr>
+        <tr><td><b>Consultoria presencial · só Private</b></td><td>Um dia dentro da empresa do membro, pra mexer na operação de perto.</td><td><span class="tg"><span class="d voce"></span>Você</span></td><td class="ref">Mastermind Aliança (visitas)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div style="margin-top:30px">
+    <div class="freq-h"><span class="tag">Sempre disponível</span><p>O acervo que fica de pé o tempo todo, sem depender de encontro.</p></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Entregável</th><th>O que é</th><th>Dono</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td><b>3 trilhas de treino + certificação</b></td><td>Formação da equipe (SDR, Closer, CS), do gestor e da liderança, com prova e selo.</td><td><span class="tg"><span class="d sis"></span>Sistema</span></td><td class="ref">Full Sales (EADs), Winning by Design</td></tr>
+        <tr><td><b>Swipe file / biblioteca</b></td><td>Scripts, cadências, matriz de objeções, apresentações, calculadora de meta, playbook por cargo.</td><td><span class="tg"><span class="d sis"></span>Sistema</span></td><td class="ref">Full Sales (swipe file R$60k)</td></tr>
+        <tr><td><b>Grupo de networking</b></td><td>Comunidade de membros com indicação e parceria entre donos.</td><td><span class="tg"><span class="d time"></span>Time</span></td><td class="ref">Pavilion, Staage</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="role" id="papel"><div class="wrap">
+  <span class="eyebrow">O seu papel como dono</span>
+  <h2 style="margin-top:8px">O que só você faz, e o que você não precisa fazer.</h2>
+  <p class="sub" style="color:var(--muted);max-width:62ch;margin-top:8px">O segredo de um mastermind que dura é o dono entregar o que é insubstituível e blindar o resto. Você é o método, a autoridade e a experiência. A operação é do time e do sistema.</p>
+  <div class="grid c2">
+    <div class="card"><h3>Só você entrega</h3><ul class="clean">
+      <li><b>A aula semanal</b> de vendas (o método e a autoridade).</li>
+      <li><b>O hot seat semanal</b> (a direção nos casos difíceis).</li>
+      <li><b>O jantar mensal</b>: a palestra e ser o anfitrião.</li>
+      <li><b>A direção estratégica</b>: o sim e o não do método, o rumo do grupo.</li>
+      <li><b>Presença seletiva</b> no grupo e nos momentos de virada de cada membro.</li>
+    </ul></div>
+    <div class="card"><h3>Você não faz (é do time e do sistema)</h3><ul class="clean no">
+      <li>A supervisão diária dos números.</li>
+      <li>O follow-up e a cobrança do dia a dia.</li>
+      <li>O onboarding e o suporte de cada membro.</li>
+      <li>O 1:1 mensal e a clínica quinzenal.</li>
+      <li>As trilhas EAD e a manutenção do sistema.</li>
+    </ul></div>
+  </div>
+  <div class="timebox">
+    <span class="eyebrow">O seu compromisso de tempo</span>
+    <p class="big" style="margin-top:8px">Uma manhã por semana (a quarta) e uma noite por mês (o jantar), mais a direção. Todo o resto roda no time e no sistema. É isso que deixa a Cúpula crescer sem virar um peso na sua agenda.</p>
+  </div>
+</div></section>
+
+<section id="niveis"><div class="wrap">
+  <span class="eyebrow">Os níveis</span>
+  <h2 style="margin-top:8px">Três níveis, a mesma entrega base.</h2>
+  <p class="sub" style="color:var(--muted);max-width:62ch;margin-top:8px">Fundador e Membro recebem exatamente o mesmo. A diferença é só o preço e o momento de entrada. O Private é pra quem quer você dentro da empresa.</p>
+  <div class="tablewrap matrix"><table>
+    <thead><tr><th>Entregável</th><th>Fundador<br><span style="font-weight:600;text-transform:none;letter-spacing:0">R$ 48 mil/ano</span></th><th>Membro<br><span style="font-weight:600;text-transform:none;letter-spacing:0">R$ 60 mil/ano</span></th><th>Private<br><span style="font-weight:600;text-transform:none;letter-spacing:0">R$ 120 mil/ano</span></th></tr></thead>
+    <tbody>
+      <tr><td>Aula semanal + hot seat</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td></tr>
+      <tr><td>Jantar mensal</td><td class="y">1 lugar</td><td class="y">1 lugar</td><td class="y">2 lugares</td></tr>
+      <tr><td>Sistema + 3 trilhas + certificação</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td></tr>
+      <tr><td>Supervisão diária + 1:1 mensal</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td></tr>
+      <tr><td>Clínica quinzenal + networking</td><td class="y">Sim</td><td class="y">Sim</td><td class="y">Sim</td></tr>
+      <tr><td>Consultoria presencial na empresa</td><td class="n">Não</td><td class="n">Não</td><td class="y">1 dia/trimestre</td></tr>
+      <tr><td>Acompanhamento individual semanal</td><td class="n">Não</td><td class="n">Não</td><td class="y">Sim</td></tr>
+      <tr><td>Preço travado por 2 anos</td><td class="y">Sim</td><td class="n">Não</td><td class="n">Não</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--muted);font-size:14px">Fundador é só pra turma de lançamento (as 25 vagas do jantar). Depois, o preço cheio é o Membro. O Private é oferta de poucas vagas.</p>
+</div></section>
+
+<section id="mercado"><div class="wrap">
+  <span class="eyebrow">O que o mercado entrega</span>
+  <h2 style="margin-top:8px">A cadência dos melhores, pra você comparar.</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Programa</th><th>Semanal</th><th>Quinzenal / Mensal</th><th>Presencial</th><th>Extra</th></tr></thead>
+    <tbody>
+      <tr><td><b>Full Sales</b> (R$75k)</td><td>Treino do time 4x/mês</td><td>Encontro 15/15 + sprint diário</td><td>2 imersões/ano</td><td>CS dedicado, swipe file, pontos</td></tr>
+      <tr><td><b>Mentalidade Master</b></td><td class="ref">—</td><td>1 encontro mensal + 1:1</td><td>3 imersões de 2 dias</td><td>Acesso VIP, até 3 executivos</td></tr>
+      <tr><td><b>Ivo Brasil</b></td><td>Zoom 1h/semana</td><td>Hot seat mensal</td><td class="ref">—</td><td>Grupo, gravações, 1:1 (planos)</td></tr>
+      <tr><td><b>Mastermind Aliança</b> (agro)</td><td class="ref">—</td><td>Reunião mensal + 2 análises/mês</td><td>Imersões + visita à empresa</td><td>Plano individual anual</td></tr>
+      <tr><td><b>Pavilion / Sales Gravy</b> (fora)</td><td>Workshops ao vivo + coaching</td><td>Scorecard + accountability</td><td>Encontros e jantares</td><td>Comunidade, biblioteca</td></tr>
+      <tr><td style="color:var(--gold)"><b>Cúpula</b></td><td style="color:var(--gold)">Aula + hot seat toda quarta</td><td style="color:var(--gold)">Clínica 15/15 + 1:1 mensal</td><td style="color:var(--gold)">Jantar todo mês</td><td style="color:var(--gold)">Sistema próprio, supervisão diária</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px;color:var(--muted);font-size:14px">A leitura: ninguém junta aula semanal, clínica quinzenal, 1:1 mensal, jantar todo mês e supervisão diária num sistema próprio. É essa densidade de entrega que justifica o preço e mata o "paguei e não entregaram nada".</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <strong>Cúpula</strong> · mapa de entregáveis. Referências: deck do Programa de Aceleração Full Sales e benchmark próprio, mais
+  <span class="src">
+    <a href="https://ivobrasil.com.br/mentorias/">Ivo Brasil</a>,
+    <a href="https://mentalidademaster.com.br/">Mentalidade Master</a>,
+    <a href="https://mentoriadiegocastro.com.br/inscricoes-abertas/">Highmind</a>,
+    <a href="https://mkt.agrotalento.com.br/mastermind-alianca/">Mastermind Aliança</a>,
+    <a href="https://www.joinpavilion.com/pricing">Pavilion</a>,
+    <a href="https://salesgravy.com/individual-sellers/">Sales Gravy</a>.
+  </span>
+</div></footer>
+
+</body>
+</html>

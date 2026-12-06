@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cúpula · Protocolo Comercial</title>
+<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Aula semanal, jantar mensal e supervisão diária do seu time. Turma fundadora, lançamento em janeiro de 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Cúpula — landing premium. Paleta dourada sobre ivory/preto quente; display serifado, hairlines de ouro; mobile-first. */
+:root{
+  --bg:#f6f1e7; --surface:#fffdf7; --surface-2:#efe7d6; --ink:#1c160d; --muted:#6b6150;
+  --line:#e3d8c0; --gold:#9a7828; --gold-2:#c9a24b; --gold-soft:#f0e3c4; --ink-on-gold:#201700; --spark:#d9612a;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c0a06; --surface:#15110a; --surface-2:#1d1810; --ink:#f3e9d4; --muted:#a99c80; --line:#2a2114;
+  --gold:#dcb968; --gold-2:#e8c877; --gold-soft:#241c10; --ink-on-gold:#1a1300; --spark:#ef8a4d; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0c0a06; --surface:#15110a; --surface-2:#1d1810; --ink:#f3e9d4; --muted:#a99c80; --line:#2a2114;
+  --gold:#dcb968; --gold-2:#e8c877; --gold-soft:#241c10; --ink-on-gold:#1a1300; --spark:#ef8a4d; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(27px,4.4vw,42px);letter-spacing:-.01em}
+h3{font-size:clamp(19px,2.6vw,23px)}
+p{margin:0 0 14px}
+a{color:var(--gold)}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--gold-2),#b4882c);color:var(--ink-on-gold);border:0;border-radius:999px;padding:15px 28px;font-family:var(--body);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .12s ease;box-shadow:0 8px 24px -14px rgba(160,120,30,.8)}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold);box-shadow:none;font-weight:700}
+.btn.block{display:flex;justify-content:center;width:100%}
+nav.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;height:60px;gap:14px}
+.brandmark{font-family:var(--display);font-weight:700;font-size:17px;white-space:nowrap;letter-spacing:.01em}
+.brandmark b{color:var(--gold)}
+nav .cta-sm{margin-left:auto}
+nav .cta-sm a{font-size:14px;padding:10px 18px}
+.hero{padding:44px 0 50px;border-bottom:1px solid var(--line)}
+.seal{display:inline-flex;gap:9px;align-items:center;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.seal .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+.hero h1{font-size:clamp(34px,7vw,66px);font-weight:600;letter-spacing:-.02em;margin:22px 0 0;max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero .rule{width:64px;height:2px;background:linear-gradient(90deg,var(--gold-2),transparent);margin:22px 0 0;border:0}
+.hero .lead{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:56ch;margin-top:20px}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .micro{margin-top:16px;font-size:13.5px;color:var(--muted)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);max-width:64ch;margin-top:8px}
+.grid{display:grid;gap:16px;margin-top:28px}
+@media(min-width:720px){.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card .ic{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+ul.clean{list-style:none;margin:14px 0 0;padding:0}
+ul.clean li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);font-size:15.5px}
+ul.clean li:first-child{border-top:0}
+ul.clean li::before{content:"";position:absolute;left:3px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+ul.no li::before{background:var(--spark)}
+.quote{font-family:var(--display);font-size:clamp(22px,3.6vw,33px);font-weight:500;font-style:italic;line-height:1.25;max-width:22ch}
+.pain{background:var(--surface-2)}
+.moat{background:linear-gradient(170deg,var(--gold-soft),var(--surface))}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--gold)}
+.plans{display:grid;gap:18px;margin-top:28px}
+@media(min-width:860px){.plans{grid-template-columns:1.1fr 1fr 1fr}}
+.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--surface);display:flex;flex-direction:column}
+.plan.hot{border-color:var(--gold);box-shadow:0 16px 50px -26px color-mix(in srgb,var(--gold) 75%,transparent)}
+.plan .pn{font-family:var(--display);font-size:23px;font-weight:600}
+.plan .amt{font-family:var(--display);font-size:38px;font-weight:600;margin:8px 0 0;letter-spacing:-.01em}
+.plan .amt small{font-family:var(--body);font-size:14px;color:var(--muted);font-weight:600}
+.plan .cond{color:var(--muted);font-size:13.5px;margin:4px 0 14px}
+.plan ul.clean li{font-size:14.5px}
+.plan .btn{margin-top:18px}
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:26px}
+@media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:26px;font-weight:700;color:var(--gold);display:block;line-height:1}
+.step h3{font-size:17px;margin:8px 0 4px}
+.step p{color:var(--muted);font-size:14px;margin:0}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 18px;background:var(--surface);margin-top:12px}
+details summary{cursor:pointer;list-style:none;font-weight:700;padding:14px 0;font-size:16.5px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;color:var(--gold);font-weight:700;font-size:20px;line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{color:var(--muted);font-size:15px;padding-bottom:6px;margin:0}
+.final{background:linear-gradient(165deg,var(--gold-soft),var(--surface));border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:22px;padding:34px 26px;text-align:center;margin-top:28px}
+.final h2{max-width:20ch;margin:0 auto}
+.final .btn{margin-top:22px}
+.seat{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold-2);display:inline-block}
+.contactbox{margin-top:18px;font-size:14.5px;color:var(--muted)}
+.contactbox b{color:var(--ink)}
+.foot{padding:34px 0 60px;color:var(--muted);font-size:13px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <span class="brandmark">Cúpula <b>· Protocolo Comercial</b></span>
+  <span class="cta-sm"><a class="btn" href="#vaga">Quero minha vaga</a></span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="seal"><span class="dot"></span> Turma fundadora · lançamento 23 de janeiro de 2027 · 25 vagas</span>
+  <h1>Seu comercial resolvido, com alguém te <em>cobrando todo dia</em> pra isso acontecer.</h1>
+  <hr class="rule">
+  <p class="lead">Cúpula é o mastermind de vendas d'O Protocolo Comercial. Uma aula por semana, um jantar por mês, e um sistema que mostra o número do seu time todos os dias. É o fim da mentoria que cobra caro e some depois da venda.</p>
+  <div class="cta-row">
+    <a class="btn" href="#vaga">Quero minha vaga</a>
+    <a class="btn ghost" href="#recebe">Ver como funciona</a>
+  </div>
+  <p class="micro">Pra donos e gestores com time comercial. Preço de fundador: R$ 48 mil/ano, travado por 2 anos.</p>
+</div></header>
+
+<section class="pain"><div class="wrap">
+  <span class="eyebrow">Se você já passou por isso, a gente se entende</span>
+  <p class="quote" style="margin-top:18px">Você pagou caro, assistiu, anotou tudo, voltou pra empresa e nada mudou no comercial.</p>
+  <div class="grid c3">
+    <div class="card"><p>A call era uma vez por mês, e no resto do tempo você ficava por conta própria.</p></div>
+    <div class="card"><p>O grupo de WhatsApp esfriou em três semanas e virou figurinha e bom dia.</p></div>
+    <div class="card"><p>Ninguém olhou o número do seu time. Ninguém te cobrou. A conta chegou, o resultado não.</p></div>
+  </div>
+</div></section>
+
+<section class="moat" id="diferencial"><div class="wrap">
+  <span class="eyebrow">A diferença tem nome</span>
+  <h2>Aqui o acompanhamento é diário, porque existe um sistema pra isso.</h2>
+  <p class="sub">O Protocolo Comercial não é só o mastermind, é um software de vendas. Ao entrar, a sua empresa ganha o próprio ambiente: CRM, cadências de prospecção, scripts, academia de treino e metas por vendedor. E a gente acompanha a produção do seu time por ali, todo dia.</p>
+  <div class="grid c2">
+    <div class="card"><span class="ic">Dentro do sistema</span><h3>A sua empresa, organizada</h3><ul class="clean"><li>CRM com funis de SDR, Closer e CS.</li><li>Cadências de prospecção e régua de follow-up prontas.</li><li>Scripts e matriz de objeções pra plugar.</li><li>Academia com 122 aulas, prova e certificação.</li><li>Meta diária por vendedor e relatório de atividade.</li></ul></div>
+    <div class="card"><span class="ic">O que muda pra você</span><h3>Cobrança sobre número real</h3><ul class="clean"><li>A gente vê quem ligou, quem parou, qual meta ficou pra trás.</li><li>A conversa semanal é sobre dado que apareceu na tela.</li><li>Você sai da aula e aplica no mesmo dia, com o time junto.</li><li>No fim do mês dá pra provar o que mudou, não prometer.</li></ul></div>
+  </div>
+  <p style="margin-top:22px;font-family:var(--display);font-size:clamp(20px,3vw,27px);line-height:1.25;font-style:italic;max-width:30ch">Os outros te dão acesso a conteúdo. A Cúpula te entrega o comercial funcionando, com a prova na tela.</p>
+</div></section>
+
+<section id="recebe"><div class="wrap">
+  <span class="eyebrow">O que você e seu time recebem</span>
+  <h2>Toda semana, todo mês e todo dia tem entrega.</h2>
+  <div class="grid c2">
+    <div class="card"><span class="ic">Toda quarta</span><h3>Aula ao vivo + tira-dúvidas</h3><p>Das 9h às 10h30, aula de vendas comigo, um tema por semana. Das 10h30 ao meio-dia, hot seat: você traz o seu caso real e sai com a resposta.</p></div>
+    <div class="card"><span class="ic">Todo mês</span><h3>Jantar na minha casa</h3><p>Com um chef renomado, uma palestra de vendas e networking de dono pra dono. A experiência faz parte do produto, e é onde os melhores negócios nascem.</p></div>
+    <div class="card"><span class="ic">Todo dia</span><h3>Supervisão e follow-up</h3><p>Um acompanhamento diário dos números do seu time, puxando o que ficou pra trás, mais um encontro individual por mês pra ajustar o seu plano.</p></div>
+    <div class="card"><span class="ic">A empresa toda</span><h3>Três trilhas de treino</h3><p>Formação com certificado pra equipe (SDR, Closer, CS), pro gestor comercial e pra liderança. Você não vem sozinho, vem com o time.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><span class="ic">E ainda vai junto</span><div class="grid c2" style="margin-top:0">
+    <ul class="clean"><li>Biblioteca de scripts, cadências e apresentações prontas.</li><li>Matriz de objeções, calculadora de meta e playbook por cargo.</li></ul>
+    <ul class="clean"><li>Certificação por trilha, que vira selo de contratação do seu time.</li><li>Grupo de networking de membros, com indicação e parceria entre donos.</li></ul>
+  </div></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">Pra quem é</span>
+  <h2>Isso serve pra você?</h2>
+  <div class="grid c2">
+    <div class="card"><h3>Entra bem</h3><ul class="clean"><li>Dono ou gestor com time comercial de 3 a 20 vendedores.</li><li>Já vende, mas sem previsibilidade e sem processo claro.</li><li>Quer cobrar o time por número, não no grito.</li><li>Valoriza experiência, networking e acesso direto a mim.</li></ul></div>
+    <div class="card"><h3>Não é pra agora</h3><ul class="clean no"><li>Quem ainda não tem time de vendas nem quer montar.</li><li>Quem procura curso barato e gravado pra assistir sozinho.</li><li>Quem não vai aplicar nem trazer o time junto.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="vaga"><div class="wrap">
+  <span class="eyebrow">As vagas e o investimento</span>
+  <h2>A turma fundadora entra pelo menor preço que vai existir.</h2>
+  <p class="sub">São 25 vagas na primeira turma, apresentadas no jantar de lançamento. Quem entra como fundador trava o valor por 2 anos.</p>
+  <div class="plans">
+    <div class="plan hot">
+      <span class="pill">Turma fundadora · 25 vagas</span>
+      <div class="pn" style="margin-top:10px">Fundador</div>
+      <div class="amt">R$ 48 mil<small> /ano</small></div>
+      <div class="cond">12x de R$ 4.000 · preço travado por 2 anos</div>
+      <ul class="clean"><li>Aula semanal + jantar mensal.</li><li>Sistema O Protocolo Comercial pra empresa toda.</li><li>3 trilhas de treino com certificação.</li><li>Supervisão diária + encontro individual mensal.</li><li>Entra no jantar de lançamento e vira case da marca.</li></ul>
+      <a class="btn block" href="#como">Quero minha vaga</a>
+    </div>
+    <div class="plan">
+      <span class="pill">Depois do lançamento</span>
+      <div class="pn" style="margin-top:10px">Membro</div>
+      <div class="amt">R$ 60 mil<small> /ano</small></div>
+      <div class="cond">12x de R$ 5.500 ou à vista R$ 60 mil</div>
+      <ul class="clean"><li>Tudo do mastermind, no preço cheio das turmas seguintes.</li><li>Mesma aula, mesmo jantar, mesma supervisão.</li></ul>
+      <a class="btn ghost block" href="#como">Entrar na lista de espera</a>
+    </div>
+    <div class="plan">
+      <span class="pill">Alto contato</span>
+      <div class="pn" style="margin-top:10px">Private</div>
+      <div class="amt">R$ 120 mil<small> /ano</small></div>
+      <div class="cond">Poucas vagas · eu dentro da sua empresa</div>
+      <ul class="clean"><li>Tudo do mastermind.</li><li>Um dia de consultoria presencial por trimestre, na sua empresa.</li><li>Acompanhamento individual semanal e dois lugares no jantar.</li></ul>
+      <a class="btn ghost block" href="#como">Quero falar sobre o Private</a>
+    </div>
+  </div>
+  <p style="margin-top:18px;color:var(--muted);font-size:14px">Somado separado (sistema próprio, aula semanal, 3 trilhas, jantares, supervisão diária, certificação), isso passa fácil de R$ 150 mil. O preço de fundador é o convite pra quem quer resolver o comercial sem montar tudo sozinho.</p>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <span class="eyebrow">Como entrar</span>
+  <h2>A porta de entrada é o jantar de lançamento.</h2>
+  <p class="sub">A primeira turma é fechada e convidada. O processo é simples e rápido.</p>
+  <div class="steps">
+    <div class="step"><h3>Candidatura</h3><p>Você se candidata e conta rapidamente da sua empresa e do seu time comercial.</p></div>
+    <div class="step"><h3>Conversa</h3><p>A gente conversa pra ver se faz sentido pro seu momento. Turma pequena, só entra quem encaixa.</p></div>
+    <div class="step"><h3>O jantar</h3><p>Sexta, 23 de janeiro de 2027, no Lago Norte. Jantar com chef, palestra e networking, e a apresentação da Cúpula.</p></div>
+    <div class="step"><h3>Turma fundadora</h3><p>Fechando ali, você entra pelo preço de fundador e começa a operação na semana seguinte.</p></div>
+  </div>
+  <div class="final">
+    <h2>Vai ficar de fora da primeira turma?</h2>
+    <p style="max-width:40ch;margin:14px auto 0;color:var(--muted)">São 25 cadeiras no jantar de lançamento, e o preço de fundador existe uma vez só.</p>
+    <a class="btn" href="#vaga">Quero minha vaga</a>
+    <div class="seat"><span class="dot"></span> Turma fundadora aberta · 25 vagas · lançamento 23/01/2027</div>
+    <div class="contactbox">Candidatura e dúvidas: <b><a href="https://wa.me/5561999999999" style="color:inherit">(61) 99999-9999</a></b> · <b>contato@oprotocolocomercial.com.br</b></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="eyebrow">Perguntas que todo mundo faz</span>
+  <h2>Antes de se candidatar</h2>
+  <details><summary>Preciso levar meu time inteiro?</summary><p>O mastermind é pensado pra empresa, não só pro dono. As trilhas de treino e o sistema são pro seu time todo. Você participa das aulas e dos jantares, e o time trabalha dentro do sistema com a gente acompanhando.</p></details>
+  <details><summary>Quanto tempo por semana isso toma?</summary><p>A aula ao vivo é uma manhã por semana, na quarta. O resto é a sua operação rodando no sistema com acompanhamento. Não é mais um curso pra você assistir sozinho de madrugada.</p></details>
+  <details><summary>E se eu não tiver um time grande ainda?</summary><p>Se você já tem pelo menos alguns vendedores e quer estruturar, encaixa. Se ainda não tem time comercial nenhum, melhor conversar antes, porque o foco aqui é fazer o seu comercial render de verdade.</p></details>
+  <details><summary>Como funciona o pagamento?</summary><p>O preço de fundador é R$ 48 mil no ano, em 12 vezes de R$ 4.000, travado por 2 anos. Depois do lançamento, o valor passa pra R$ 60 mil.</p></details>
+  <details><summary>O jantar é obrigatório?</summary><p>O jantar é um dos melhores momentos da Cúpula, pelo conteúdo e pelo networking. É onde donos fecham negócio entre si. Dá pra participar quando puder, mas é feito pra você não querer perder.</p></details>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <strong>Cúpula</strong> · o mastermind de vendas d'O Protocolo Comercial. Turma fundadora com lançamento em 23 de janeiro de 2027, no Lago Norte.
+</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do Jantar · Cúpula</title>
+<meta name="description" content="Lista de convidados e captação do jantar de lançamento do mastermind Cúpula. Dados de teste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Painel do jantar — mini-CRM de convidados. Ferramenta: resumo em cima, lista operável embaixo; estado no localStorage (por aparelho). */
+:root{
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f3ede3; --ink:#1b1712; --muted:#6f6555;
+  --line:#e6ddce; --brand:#ff6b2b; --brand-ink:#c6420c; --gold:#b88a2e;
+  --conv:#8a7a5e; --confirm:#2f74c0; --compar:#7a52c0; --fechou:#2f9e5e; --nao:#d14343;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#100d0a; --surface:#17130f; --surface-2:#1e1813; --ink:#f3ece0; --muted:#a99c88; --line:#2c241c;
+  --brand:#ff7e45; --brand-ink:#ffa877; --gold:#d8ab52; --conv:#b3a079; --confirm:#5a9ae0; --compar:#a683e8; --fechou:#49c07e; --nao:#ef6b6b; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#100d0a; --surface:#17130f; --surface-2:#1e1813; --ink:#f3ece0; --muted:#a99c88; --line:#2c241c;
+  --brand:#ff7e45; --brand-ink:#ffa877; --gold:#d8ab52; --conv:#b3a079; --confirm:#5a9ae0; --compar:#a683e8; --fechou:#49c07e; --nao:#ef6b6b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{width:100%;max-width:1000px;margin:0 auto;padding:0 18px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,4vw,32px);margin:0;letter-spacing:-.01em}
+.head{padding:26px 0 18px;border-bottom:1px solid var(--line)}
+.head .eyebrow{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
+.head p{color:var(--muted);margin:6px 0 0;font-size:14.5px}
+.testbanner{background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--ink);border-radius:12px;padding:10px 14px;font-size:13.5px;margin-top:14px}
+.testbanner b{color:var(--brand-ink)}
+.num{font-variant-numeric:tabular-nums}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(2,1fr);margin:20px 0}
+@media(min-width:720px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+.tile .k{font-family:var(--display);font-size:30px;font-weight:600;line-height:1}
+.tile .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+.tile.sel{border-color:var(--brand);box-shadow:0 8px 26px -18px color-mix(in srgb,var(--brand) 70%,transparent)}
+.tile button{all:unset;cursor:pointer;display:block}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 14px}
+.toolbar input{flex:1;min-width:170px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 13px;color:var(--ink);font-family:var(--body);font-size:14.5px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-weight:700;font-family:var(--body);font-size:14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.list{display:flex;flex-direction:column;gap:9px;padding-bottom:30px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.row .who b{font-size:15.5px}
+.row .who .co{color:var(--muted);font-size:13px}
+.row .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.tel{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stat{border:0;cursor:pointer;font-family:var(--body);font-weight:700;font-size:12px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;color:#fff;white-space:nowrap}
+.s-conv{background:var(--conv)} .s-confirm{background:var(--confirm)} .s-compar{background:var(--compar)} .s-fechou{background:var(--fechou)} .s-nao{background:var(--nao)}
+.wa{font-size:12.5px;color:var(--brand-ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.hint{color:var(--muted);font-size:12.5px;margin:2px 0 0}
+dialog{border:0;border-radius:16px;padding:0;background:transparent;max-width:92vw}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;width:520px;max-width:92vw}
+.sheet h3{font-family:var(--display);margin:0 0 4px;font-size:20px}
+.sheet textarea{width:100%;min-height:150px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.5;resize:vertical}
+.sheet .r{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+.foot{color:var(--muted);font-size:12.5px;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <span class="eyebrow">Cúpula · Jantar de lançamento · 23 de janeiro de 2027 · Lago Norte</span>
+  <h1>Painel do Jantar</h1>
+  <p>Lista de convidados e acompanhamento da captação. Clique no status de cada um pra avançar a etapa.</p>
+  <div class="testbanner">⚠️ <b>Dados de teste.</b> Os 25 nomes e telefones são fictícios, só pra você ver o sistema funcionando. Nenhuma mensagem é enviada por aqui. Quando tiver a lista real, é só trocar.</div>
+</div></header>
+
+<main class="wrap">
+  <div class="tiles" id="tiles"></div>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Buscar convidado ou empresa…" aria-label="Buscar">
+    <button class="btn" id="msgBtn">Ver mensagem de convite</button>
+    <button class="btn ghost" id="resetBtn">Restaurar teste</button>
+  </div>
+  <p class="hint">Status: toque pra avançar na ordem Convidado → Confirmou → Compareceu → Fechou → Não vai. O botão WhatsApp abre a conversa com o texto do convite (nada é enviado sozinho).</p>
+  <div class="list" id="list"></div>
+  <p class="foot">25 convidados · meta de 15 a 20 fechamentos na turma fundadora. Estado salvo só neste aparelho; pra lista compartilhada com o time, dá pra ligar o banco depois.</p>
+</main>
+
+<dialog id="msgDlg"><div class="sheet">
+  <h3>Mensagem de convite</h3>
+  <p class="hint" style="margin-bottom:10px">Texto base pra mandar no WhatsApp. O botão de cada convidado já abre a conversa com ele. Edite à vontade.</p>
+  <textarea id="msgText"></textarea>
+  <div class="r"><button class="btn ghost" id="msgClose">Fechar</button><button class="btn" id="msgCopy">Copiar texto</button></div>
+</div></dialog>
+
+<script>
+var STATUSES=[
+  {k:"conv",label:"Convidado",cls:"s-conv"},
+  {k:"confirm",label:"Confirmou",cls:"s-confirm"},
+  {k:"compar",label:"Compareceu",cls:"s-compar"},
+  {k:"fechou",label:"Fechou",cls:"s-fechou"},
+  {k:"nao",label:"Não vai",cls:"s-nao"}
+];
+function stObj(k){return STATUSES.find(function(s){return s.k===k;})||STATUSES[0];}
+var SEED=[
+  ["Ricardo Mendes","Mendes Construtora","(61) 98111-2043","confirm"],
+  ["Patrícia Albuquerque","Clínica Vita","(61) 99204-7781","conv"],
+  ["Bruno Carvalho","Carvalho Autopeças","(61) 98330-1162","fechou"],
+  ["Fernanda Lima","FL Contabilidade","(61) 99615-2290","confirm"],
+  ["Gustavo Nogueira","Nogueira Tecnologia","(61) 98471-5538","conv"],
+  ["Camila Rocha","Rocha Imóveis","(61) 99102-8846","compar"],
+  ["Rafael Siqueira","Siqueira Logística","(61) 98820-3317","conv"],
+  ["Juliana Prado","Prado Odontologia","(61) 99538-6604","confirm"],
+  ["Thiago Barros","Barros Distribuidora","(61) 98166-9025","conv"],
+  ["Larissa Fonseca","Fonseca Advocacia","(61) 99341-7752","nao"],
+  ["Marcelo Teixeira","MT Climatização","(61) 98709-4418","conv"],
+  ["Aline Castro","Castro Cosméticos","(61) 99257-3390","confirm"],
+  ["Eduardo Ramos","Ramos Engenharia","(61) 98014-6671","conv"],
+  ["Vanessa Moreira","VM Eventos","(61) 99683-2214","conv"],
+  ["Felipe Andrade","Andrade Seguros","(61) 98522-8809","fechou"],
+  ["Débora Pires","Pires Nutrição","(61) 99470-1157","conv"],
+  ["Leonardo Dias","Dias Veículos","(61) 98138-5563","confirm"],
+  ["Carolina Muniz","Muniz Arquitetura","(61) 99926-4471","conv"],
+  ["André Vasconcelos","AV Marketing","(61) 98355-7708","conv"],
+  ["Priscila Tavares","Tavares Moda","(61) 99081-3326","confirm"],
+  ["Rodrigo Campos","Campos Energia Solar","(61) 98644-2219","conv"],
+  ["Natália Freitas","Freitas Estética","(61) 99712-5583","conv"],
+  ["Vinícius Lopes","Lopes Suplementos","(61) 98299-6640","compar"],
+  ["Isabela Correia","Correia Educação","(61) 99503-1174","conv"],
+  ["Daniel Macedo","Macedo Transportes","(61) 98457-9902","conv"]
+].map(function(a,i){return {id:"g"+(i+1),nome:a[0],empresa:a[1],tel:a[2],status:a[3]};});
+
+var KEY="pc_conselho_jantar_v1";
+var MSGKEY="pc_conselho_msg_v1";
+var FILTER=null, QUERY="";
+function load(){try{var v=localStorage.getItem(KEY);if(v)return JSON.parse(v);}catch(e){}return SEED.map(function(g){return Object.assign({},g);});}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+var DATA=load();
+var DEFAULT_MSG="Oi [nome], tudo bem? Aqui é o Felipe, do Protocolo Comercial.\n\nTô montando um grupo fechado de donos pra resolver o comercial de vez, com aula toda semana, acompanhamento do time todo dia e um jantar por mês aqui em casa, no Lago Norte.\n\nO primeiro jantar é dia 23 de janeiro, com um chef e um grupo bem selecionado. Queria te convidar. Posso te contar como funciona?";
+function loadMsg(){try{var v=localStorage.getItem(MSGKEY);if(v!=null)return v;}catch(e){}return DEFAULT_MSG;}
+function saveMsg(t){try{localStorage.setItem(MSGKEY,t);}catch(e){}}
+
+function counts(){var c={conv:0,confirm:0,compar:0,fechou:0,nao:0};DATA.forEach(function(g){c[g.status]=(c[g.status]||0)+1;});return c;}
+function renderTiles(){
+  var c=counts();
+  var vagas=Math.max(0,25-c.fechou);
+  var tiles=[
+    {key:null,k:DATA.length,l:"Convidados"},
+    {key:"confirm",k:c.confirm,l:"Confirmados"},
+    {key:"compar",k:c.compar,l:"Compareceram"},
+    {key:"fechou",k:c.fechou,l:"Fecharam"},
+    {key:"_vagas",k:vagas,l:"Vagas restantes"}
+  ];
+  document.getElementById("tiles").innerHTML=tiles.map(function(t){
+    var sel=(t.key===FILTER&&t.key!=="_vagas")?" sel":"";
+    var clickable=(t.key!=="_vagas");
+    var inner='<div class="k num">'+t.k+'</div><div class="l">'+t.l+'</div>';
+    return '<div class="tile'+sel+'">'+(clickable?'<button data-f="'+(t.key===null?'all':t.key)+'" aria-label="Filtrar '+t.l+'">'+inner+'</button>':inner)+'</div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#tiles button"),function(b){
+    b.onclick=function(){var f=b.getAttribute("data-f");FILTER=(f==="all")?null:(FILTER===f?null:f);render();};
+  });
+}
+function waLink(g){var d=g.tel.replace(/\D/g,"");if(d.length<=11)d="55"+d;var msg=loadMsg().replace("[nome]",g.nome.split(" ")[0]);return "https://wa.me/"+d+"?text="+encodeURIComponent(msg);}
+function renderList(){
+  var q=QUERY.trim().toLowerCase();
+  var rows=DATA.filter(function(g){
+    if(FILTER&&g.status!==FILTER)return false;
+    if(q&&(g.nome+" "+g.empresa).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  document.getElementById("list").innerHTML=rows.map(function(g){
+    var s=stObj(g.status);
+    return '<div class="row"><div class="who"><b>'+esc(g.nome)+'</b><div class="co">'+esc(g.empresa)+'</div></div>'
+      +'<div class="meta"><span class="tel">'+esc(g.tel)+'</span>'
+      +'<a class="wa" href="'+waLink(g)+'" target="_blank" rel="noopener">WhatsApp</a>'
+      +'<button class="stat '+s.cls+'" data-id="'+g.id+'">'+s.label+'</button></div></div>';
+  }).join("")||'<p class="hint" style="padding:10px">Nenhum convidado neste filtro.</p>';
+  Array.prototype.forEach.call(document.querySelectorAll(".stat"),function(b){
+    b.onclick=function(){
+      var g=DATA.find(function(x){return x.id===b.getAttribute("data-id");});
+      var idx=STATUSES.findIndex(function(s){return s.k===g.status;});
+      g.status=STATUSES[(idx+1)%STATUSES.length].k;
+      save(DATA);render();
+    };
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function render(){renderTiles();renderList();}
+document.getElementById("q").addEventListener("input",function(e){QUERY=e.target.value;renderList();});
+var dlg=document.getElementById("msgDlg"),mt=document.getElementById("msgText");
+document.getElementById("msgBtn").onclick=function(){mt.value=loadMsg();dlg.showModal();};
+document.getElementById("msgClose").onclick=function(){saveMsg(mt.value);dlg.close();render();};
+mt.addEventListener("input",function(){saveMsg(mt.value);});
+document.getElementById("msgCopy").onclick=function(){
+  var b=this;navigator.clipboard.writeText(mt.value).then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar texto";},1500);}).catch(function(){b.textContent="Selecione e copie";});
+};
+document.getElementById("resetBtn").onclick=function(){
+  DATA=SEED.map(function(g){return Object.assign({},g);});save(DATA);saveMsg(DEFAULT_MSG);FILTER=null;QUERY="";document.getElementById("q").value="";render();
+};
+render();
+</script>
+</body>
+</html>
