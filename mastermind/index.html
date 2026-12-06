@@ -3,235 +3,384 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cúpula · Protocolo Comercial</title>
-<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Aula semanal, jantar mensal e supervisão diária do seu time. Turma fundadora, lançamento em janeiro de 2027.">
+<title>Cúpula · O Protocolo Comercial</title>
+<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Aula toda semana, jantar todo mês e supervisão diária do seu time, dentro de um sistema próprio. Turma fundadora, 25 vagas, lançamento 23 de janeiro de 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Cúpula — landing premium. Paleta dourada sobre ivory/preto quente; display serifado, hairlines de ouro; mobile-first. */
+/* Cúpula — landing cinematográfica, escura e dourada. Mundo visual único (dark premium), com aurora animada, gráfico antes/depois e contadores. Mobile-first. */
 :root{
-  --bg:#f6f1e7; --surface:#fffdf7; --surface-2:#efe7d6; --ink:#1c160d; --muted:#6b6150;
-  --line:#e3d8c0; --gold:#9a7828; --gold-2:#c9a24b; --gold-soft:#f0e3c4; --ink-on-gold:#201700; --spark:#d9612a;
-  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0c0a06; --surface:#15110a; --surface-2:#1d1810; --ink:#f3e9d4; --muted:#a99c80; --line:#2a2114;
-  --gold:#dcb968; --gold-2:#e8c877; --gold-soft:#241c10; --ink-on-gold:#1a1300; --spark:#ef8a4d; color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --bg:#0c0a06; --surface:#15110a; --surface-2:#1d1810; --ink:#f3e9d4; --muted:#a99c80; --line:#2a2114;
-  --gold:#dcb968; --gold-2:#e8c877; --gold-soft:#241c10; --ink-on-gold:#1a1300; --spark:#ef8a4d; color-scheme:dark;
+  --bg:#0a0806; --bg-2:#0f0b07; --surface:#15110a; --surface-2:#1b150d;
+  --ink:#f4ead3; --soft:#cdbf9f; --muted:#9a8c70; --line:#2a2114; --line-2:#352914;
+  --gold:#e3c173; --gold-2:#d9a94e; --gold-deep:#b4882c; --gold-glow:rgba(227,193,115,.5);
+  --ok:#5fcf8e; --bad:#e0775a;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(27px,4.4vw,42px);letter-spacing:-.01em}
-h3{font-size:clamp(19px,2.6vw,23px)}
-p{margin:0 0 14px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:900px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4.8vw,46px)}
+h3{font-size:clamp(19px,2.6vw,24px);letter-spacing:-.01em}
+p{margin:0 0 15px}
 a{color:var(--gold)}
-.eyebrow{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--gold-2),#b4882c);color:var(--ink-on-gold);border:0;border-radius:999px;padding:15px 28px;font-family:var(--body);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .12s ease,filter .12s ease;box-shadow:0 8px 24px -14px rgba(160,120,30,.8)}
-.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--gold);box-shadow:none;font-weight:700}
+.gold-text{background:linear-gradient(92deg,var(--gold-2),var(--gold) 55%,#f6e4ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-weight:800;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-block}
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#f0d896,var(--gold-2) 60%,var(--gold-deep));color:#241700;border:0;border-radius:999px;padding:16px 30px;font-family:var(--body);font-weight:800;font-size:16.5px;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px var(--gold-glow),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .14s ease,box-shadow .14s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px var(--gold-glow),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn .arw{transition:transform .14s ease}.btn:hover .arw{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);box-shadow:none;font-weight:700}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn.block{display:flex;justify-content:center;width:100%}
-nav.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;height:60px;gap:14px}
-.brandmark{font-family:var(--display);font-weight:700;font-size:17px;white-space:nowrap;letter-spacing:.01em}
-.brandmark b{color:var(--gold)}
+/* aurora bg */
+.aura{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 78% 8%,rgba(227,193,115,.14),transparent 60%),
+  radial-gradient(55% 45% at 12% 22%,rgba(180,136,44,.12),transparent 60%),
+  radial-gradient(70% 60% at 50% 110%,rgba(217,169,78,.10),transparent 60%),
+  var(--bg)}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:3px 3px}
+/* NAV */
+nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;height:64px;gap:14px}
+.brand{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.01em;white-space:nowrap}
+.brand b{color:var(--gold)}
 nav .cta-sm{margin-left:auto}
-nav .cta-sm a{font-size:14px;padding:10px 18px}
-.hero{padding:44px 0 50px;border-bottom:1px solid var(--line)}
-.seal{display:inline-flex;gap:9px;align-items:center;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.seal .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
-.hero h1{font-size:clamp(34px,7vw,66px);font-weight:600;letter-spacing:-.02em;margin:22px 0 0;max-width:15ch}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero .rule{width:64px;height:2px;background:linear-gradient(90deg,var(--gold-2),transparent);margin:22px 0 0;border:0}
-.hero .lead{font-size:clamp(18px,2.3vw,21px);color:var(--muted);max-width:56ch;margin-top:20px}
-.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+nav .cta-sm a{font-size:14.5px;padding:11px 20px}
+/* HERO */
+.hero{position:relative;padding:54px 0 64px}
+.seal{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(180deg,rgba(227,193,115,.14),rgba(227,193,115,.05));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:999px;padding:9px 17px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.seal .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 var(--gold-glow);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--gold-glow)}70%{box-shadow:0 0 0 10px rgba(227,193,115,0)}100%{box-shadow:0 0 0 0 rgba(227,193,115,0)}}
+.hero-grid{display:grid;gap:34px;align-items:center;margin-top:26px}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.12fr .88fr}}
+.hero h1{font-size:clamp(40px,6.6vw,70px);font-weight:600;margin:0;max-width:14ch}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--soft);max-width:52ch;margin-top:22px}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
 .hero .micro{margin-top:16px;font-size:13.5px;color:var(--muted)}
-section{padding:56px 0;border-bottom:1px solid var(--line)}
-.sub{color:var(--muted);max-width:64ch;margin-top:8px}
-.grid{display:grid;gap:16px;margin-top:28px}
-@media(min-width:720px){.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+/* dashboard mockup */
+.device{perspective:1400px}
+.screen{position:relative;background:linear-gradient(165deg,#191308,#0d0a06);border:1px solid var(--line-2);border-radius:18px;padding:18px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(227,193,115,.06),inset 0 1px 0 rgba(255,255,255,.04);transform:rotateY(-11deg) rotateX(5deg);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotateY(-11deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-9deg) rotateX(4deg) translateY(-10px)}}
+.screen .bar{display:flex;gap:6px;margin-bottom:14px}
+.screen .bar i{width:9px;height:9px;border-radius:50%;background:#2e2615}
+.screen .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.screen .kpi{background:rgba(227,193,115,.06);border:1px solid var(--line);border-radius:11px;padding:11px 12px}
+.screen .kpi .v{font-family:var(--display);font-size:24px;font-weight:600;color:var(--gold)}
+.screen .kpi .l{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.screen .mini{background:rgba(255,255,255,.015);border:1px solid var(--line);border-radius:11px;padding:12px}
+.screen .mini .t{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.screen .cols{display:flex;align-items:flex-end;gap:7px;height:72px}
+.screen .cols span{flex:1;background:linear-gradient(180deg,var(--gold),var(--gold-deep));border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) backwards}
+.screen .tag-live{position:absolute;top:-12px;right:16px;background:linear-gradient(180deg,#f0d896,var(--gold-2));color:#241700;font-weight:800;font-size:11px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;box-shadow:0 8px 20px -8px var(--gold-glow)}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* strip counters */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
+.strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;padding:26px 22px}
+@media(min-width:720px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
+.stat .n{font-family:var(--display);font-size:clamp(30px,4.6vw,44px);font-weight:600;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted);margin-top:6px;max-width:22ch}
+/* SECTIONS */
+section{padding:70px 0;position:relative}
+.sec-line{border-top:1px solid var(--line)}
+.kicker{color:var(--muted);max-width:60ch;margin-top:10px;font-size:clamp(16px,2vw,18.5px)}
+.grid{display:grid;gap:18px;margin-top:34px}
+@media(min-width:720px){.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gold) 35%,var(--line));box-shadow:0 24px 50px -30px rgba(0,0,0,.8)}
+.card .ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,rgba(227,193,115,.18),rgba(227,193,115,.04));border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));margin-bottom:14px}
+.card .ic svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7}
 .card h3{margin-bottom:8px}
-.card p{margin:0;color:var(--muted);font-size:15.5px}
-.card .ic{font-family:var(--body);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.card .mono{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
 ul.clean{list-style:none;margin:14px 0 0;padding:0}
-ul.clean li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);font-size:15.5px}
+ul.clean li{position:relative;padding:9px 0 9px 28px;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink)}
 ul.clean li:first-child{border-top:0}
-ul.clean li::before{content:"";position:absolute;left:3px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
-ul.no li::before{background:var(--spark)}
-.quote{font-family:var(--display);font-size:clamp(22px,3.6vw,33px);font-weight:500;font-style:italic;line-height:1.25;max-width:22ch}
-.pain{background:var(--surface-2)}
-.moat{background:linear-gradient(170deg,var(--gold-soft),var(--surface))}
-.pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--gold)}
-.plans{display:grid;gap:18px;margin-top:28px}
-@media(min-width:860px){.plans{grid-template-columns:1.1fr 1fr 1fr}}
-.plan{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--surface);display:flex;flex-direction:column}
-.plan.hot{border-color:var(--gold);box-shadow:0 16px 50px -26px color-mix(in srgb,var(--gold) 75%,transparent)}
-.plan .pn{font-family:var(--display);font-size:23px;font-weight:600}
-.plan .amt{font-family:var(--display);font-size:38px;font-weight:600;margin:8px 0 0;letter-spacing:-.01em}
+ul.clean li::before{content:"";position:absolute;left:3px;top:17px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+ul.no li::before{background:var(--bad);border-radius:50%;transform:none}
+/* pain */
+.pain-quote{font-family:var(--display);font-style:italic;font-size:clamp(24px,4.2vw,40px);font-weight:500;line-height:1.2;max-width:20ch}
+/* proof chart */
+.proof{background:linear-gradient(180deg,var(--bg-2),var(--surface));border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:34px}
+.chart-legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;font-weight:600}
+.chart-legend b{display:inline-flex;align-items:center;gap:8px;color:var(--soft)}
+.chart-legend .sw{width:22px;height:3px;border-radius:2px;display:inline-block}
+svg.chart{width:100%;height:auto;display:block}
+.chart path.line{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.chart .draw{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 1.8s ease}
+.chart .draw.in{stroke-dashoffset:0}
+.chart .dot{opacity:0;transition:opacity .4s ease .9s}.chart .dot.in{opacity:1}
+/* DINNER — exaltado */
+.dinner{position:relative;background:
+  radial-gradient(70% 90% at 50% 0%,rgba(227,193,115,.14),transparent 55%),
+  radial-gradient(50% 70% at 50% 110%,rgba(180,120,40,.12),transparent),
+  linear-gradient(180deg,#0e0a06,#0a0705);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dinner::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(227,193,115,.03) 39px,transparent 40px);pointer-events:none}
+.dinner .wrap{position:relative}
+.candle{width:58px;height:58px;margin:0 auto 10px;display:block}
+.dinner h2{text-align:center;max-width:22ch;margin:0 auto}
+.dinner .lead{text-align:center;color:var(--soft);max-width:54ch;margin:16px auto 0;font-size:clamp(17px,2.2vw,20px)}
+.dinner-grid{display:grid;gap:16px;margin-top:38px}
+@media(min-width:720px){.dinner-grid{grid-template-columns:repeat(3,1fr)}}
+.dcard{text-align:center;padding:26px 20px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:18px;background:linear-gradient(180deg,rgba(227,193,115,.05),transparent)}
+.dcard .em{font-size:30px;display:block;margin-bottom:10px}
+.dcard h3{font-size:18px}
+.dcard p{color:var(--soft);font-size:14.5px;margin:6px 0 0}
+.dinner .place{text-align:center;margin-top:30px;font-size:14px;color:var(--muted);letter-spacing:.02em}
+/* PRICING */
+.plans{display:grid;gap:20px;margin-top:36px}
+@media(min-width:880px){.plans{grid-template-columns:1.12fr 1fr 1fr;align-items:stretch}}
+.plan{position:relative;border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(180deg,var(--surface),var(--bg-2));display:flex;flex-direction:column}
+.plan.hot{border-color:color-mix(in srgb,var(--gold) 60%,var(--line));box-shadow:0 30px 70px -36px var(--gold-glow)}
+.plan.hot::before{content:"Mais escolhido";position:absolute;top:-13px;left:26px;background:linear-gradient(180deg,#f0d896,var(--gold-2));color:#241700;font-weight:800;font-size:11.5px;letter-spacing:.04em;padding:5px 13px;border-radius:999px}
+.plan .pill{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:999px;padding:4px 11px}
+.plan .pn{font-family:var(--display);font-size:24px;font-weight:600;margin-top:12px}
+.plan .amt{font-family:var(--display);font-size:40px;font-weight:600;margin:8px 0 0;letter-spacing:-.01em}
 .plan .amt small{font-family:var(--body);font-size:14px;color:var(--muted);font-weight:600}
-.plan .cond{color:var(--muted);font-size:13.5px;margin:4px 0 14px}
-.plan ul.clean li{font-size:14.5px}
-.plan .btn{margin-top:18px}
-.steps{counter-reset:s;display:grid;gap:14px;margin-top:26px}
+.plan .cond{color:var(--muted);font-size:13.5px;margin:4px 0 16px}
+.plan ul.clean{flex:1}.plan ul.clean li{font-size:14.5px}
+.plan .btn{margin-top:20px}
+.anchor-note{margin-top:20px;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;color:var(--soft);font-size:14.5px}
+.anchor-note b{color:var(--gold)}
+/* STEPS */
+.steps{counter-reset:s;display:grid;gap:14px;margin-top:30px}
 @media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
-.step::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:26px;font-weight:700;color:var(--gold);display:block;line-height:1}
-.step h3{font-size:17px;margin:8px 0 4px}
-.step p{color:var(--muted);font-size:14px;margin:0}
-details{border:1px solid var(--line);border-radius:14px;padding:4px 18px;background:var(--surface);margin-top:12px}
-details summary{cursor:pointer;list-style:none;font-weight:700;padding:14px 0;font-size:16.5px}
+.step{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:30px;font-weight:700;color:var(--gold);display:block;line-height:1;opacity:.9}
+.step h3{font-size:17px;margin:10px 0 5px}.step p{color:var(--soft);font-size:14px;margin:0}
+/* FAQ */
+details{border:1px solid var(--line);border-radius:14px;padding:2px 20px;background:var(--surface);margin-top:12px}
+details summary{cursor:pointer;list-style:none;font-weight:700;padding:16px 0;font-size:16.5px}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";float:right;color:var(--gold);font-weight:700;font-size:20px;line-height:1}
+details summary::after{content:"+";float:right;color:var(--gold);font-weight:700;font-size:22px;line-height:1}
 details[open] summary::after{content:"\2013"}
-details p{color:var(--muted);font-size:15px;padding-bottom:6px;margin:0}
-.final{background:linear-gradient(165deg,var(--gold-soft),var(--surface));border:1px solid color-mix(in srgb,var(--gold) 38%,var(--line));border-radius:22px;padding:34px 26px;text-align:center;margin-top:28px}
+details p{color:var(--soft);font-size:15px;padding-bottom:10px;margin:0}
+/* FINAL */
+.final{position:relative;text-align:center;background:radial-gradient(70% 120% at 50% 0,rgba(227,193,115,.16),transparent 60%),linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:24px;padding:46px 26px;margin-top:36px}
 .final h2{max-width:20ch;margin:0 auto}
-.final .btn{margin-top:22px}
-.seat{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gold-2);display:inline-block}
-.contactbox{margin-top:18px;font-size:14.5px;color:var(--muted)}
-.contactbox b{color:var(--ink)}
-.foot{padding:34px 0 60px;color:var(--muted);font-size:13px}
+.final .btn{margin-top:24px}
+.seats{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.seats .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 var(--gold-glow);animation:pulse 2.2s infinite}
+.contact{margin-top:20px;font-size:14.5px;color:var(--muted)}
+.contact b{color:var(--ink)}
+footer.foot{padding:34px 0 64px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+/* reveal (seguro: visível sem JS) */
+.reveal{opacity:1;transform:none}
+body.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+body.js .reveal.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1!important;transform:none!important}html{scroll-behavior:auto}.chart .draw{stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
+<div class="aura"></div><div class="grain"></div>
 
 <nav class="top"><div class="wrap">
-  <span class="brandmark">Cúpula <b>· Protocolo Comercial</b></span>
-  <span class="cta-sm"><a class="btn" href="#vaga">Quero minha vaga</a></span>
+  <span class="brand">Cúpula <b>· Protocolo Comercial</b></span>
+  <span class="cta-sm"><a class="btn" href="#vaga">Quero minha vaga <span class="arw">→</span></a></span>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <span class="seal"><span class="dot"></span> Turma fundadora · lançamento 23 de janeiro de 2027 · 25 vagas</span>
-  <h1>Seu comercial resolvido, com alguém te <em>cobrando todo dia</em> pra isso acontecer.</h1>
-  <hr class="rule">
-  <p class="lead">Cúpula é o mastermind de vendas d'O Protocolo Comercial. Uma aula por semana, um jantar por mês, e um sistema que mostra o número do seu time todos os dias. É o fim da mentoria que cobra caro e some depois da venda.</p>
-  <div class="cta-row">
-    <a class="btn" href="#vaga">Quero minha vaga</a>
-    <a class="btn ghost" href="#recebe">Ver como funciona</a>
+  <div class="hero-grid">
+    <div>
+      <span class="seal reveal"><span class="pulse"></span> Turma fundadora · 25 vagas · lançamento 23 jan 2027</span>
+      <h1 class="reveal" style="margin-top:22px">O seu comercial <span class="gold-text">previsível</span>, com alguém te cobrando todo dia.</h1>
+      <p class="lead reveal">Cúpula é o mastermind de vendas d'O Protocolo Comercial. Aula toda semana, jantar todo mês e supervisão diária do seu time, dentro de um sistema próprio que mostra o seu número na tela. O fim da mentoria que cobra caro e some depois da venda.</p>
+      <div class="cta-row reveal">
+        <a class="btn" href="#vaga">Quero minha vaga <span class="arw">→</span></a>
+        <a class="btn ghost" href="#metodo">Ver como funciona</a>
+      </div>
+      <p class="micro reveal">Pra donos e gestores com time comercial. Preço de fundador: R$ 48 mil/ano, travado por 2 anos.</p>
+    </div>
+    <div class="device reveal">
+      <div class="screen">
+        <span class="tag-live">● ao vivo</span>
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="kpis">
+          <div class="kpi"><div class="v" data-count="128" data-suffix="">0</div><div class="l">Ligações hoje</div></div>
+          <div class="kpi"><div class="v" data-count="32" data-suffix="%">0</div><div class="l">Taxa de agendamento</div></div>
+          <div class="kpi"><div class="v" data-count="9" data-suffix="">0</div><div class="l">Reuniões marcadas</div></div>
+          <div class="kpi"><div class="v" data-count="214" data-prefix="R$ " data-suffix="k">0</div><div class="l">Pipeline aberto</div></div>
+        </div>
+        <div class="mini">
+          <div class="t">Produção do time · últimos 7 dias</div>
+          <div class="cols">
+            <span style="height:40%;animation-delay:.05s"></span><span style="height:62%;animation-delay:.12s"></span>
+            <span style="height:50%;animation-delay:.19s"></span><span style="height:78%;animation-delay:.26s"></span>
+            <span style="height:66%;animation-delay:.33s"></span><span style="height:92%;animation-delay:.40s"></span>
+            <span style="height:84%;animation-delay:.47s"></span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <p class="micro">Pra donos e gestores com time comercial. Preço de fundador: R$ 48 mil/ano, travado por 2 anos.</p>
 </div></header>
 
-<section class="pain"><div class="wrap">
-  <span class="eyebrow">Se você já passou por isso, a gente se entende</span>
-  <p class="quote" style="margin-top:18px">Você pagou caro, assistiu, anotou tudo, voltou pra empresa e nada mudou no comercial.</p>
+<div class="strip"><div class="wrap">
+  <div class="stat reveal"><div class="n" data-count="4">0</div><div class="l">empresas rodando o método hoje</div></div>
+  <div class="stat reveal"><div class="n" data-count="122">0</div><div class="l">aulas de treino pro seu time</div></div>
+  <div class="stat reveal"><div class="n" data-count="25">0</div><div class="l">vagas na turma fundadora</div></div>
+  <div class="stat reveal"><div class="n" data-count="1" data-prefix="" data-suffix="">0</div><div class="l">jantar por mês na casa do Felipe</div></div>
+</div></div>
+
+<section class="sec-line"><div class="wrap narrow">
+  <span class="eyebrow reveal">Se você já passou por isso</span>
+  <p class="pain-quote reveal gold-text" style="margin-top:16px">Você pagou caro, assistiu, anotou tudo e voltou pra empresa. Nada mudou.</p>
   <div class="grid c3">
-    <div class="card"><p>A call era uma vez por mês, e no resto do tempo você ficava por conta própria.</p></div>
-    <div class="card"><p>O grupo de WhatsApp esfriou em três semanas e virou figurinha e bom dia.</p></div>
-    <div class="card"><p>Ninguém olhou o número do seu time. Ninguém te cobrou. A conta chegou, o resultado não.</p></div>
+    <div class="card reveal"><p>A call era uma vez por mês. No resto do tempo, você ficava por conta própria.</p></div>
+    <div class="card reveal"><p>O grupo esfriou em três semanas e virou bom dia e figurinha.</p></div>
+    <div class="card reveal"><p>Ninguém olhou o número do seu time. Ninguém te cobrou. A conta chegou, o resultado não.</p></div>
   </div>
 </div></section>
 
-<section class="moat" id="diferencial"><div class="wrap">
-  <span class="eyebrow">A diferença tem nome</span>
-  <h2>Aqui o acompanhamento é diário, porque existe um sistema pra isso.</h2>
-  <p class="sub">O Protocolo Comercial não é só o mastermind, é um software de vendas. Ao entrar, a sua empresa ganha o próprio ambiente: CRM, cadências de prospecção, scripts, academia de treino e metas por vendedor. E a gente acompanha a produção do seu time por ali, todo dia.</p>
+<section id="metodo" class="sec-line"><div class="wrap">
+  <span class="eyebrow reveal">A virada</span>
+  <h2 class="reveal" style="margin-top:10px">Vender no grito é instável. <span class="gold-text">Com processo, vira previsível.</span></h2>
+  <p class="kicker reveal">A diferença da Cúpula é que existe um sistema acompanhando o seu time todo dia. O que era sobe e desce no susto vira uma linha que cresce, porque tem método, cobrança e número na mesa.</p>
+  <div class="proof reveal">
+    <div class="chart-legend">
+      <b><span class="sw" style="background:var(--bad)"></span> Vendas no grito</b>
+      <b><span class="sw" style="background:var(--gold)"></span> Vendas com o Protocolo</b>
+    </div>
+    <svg class="chart" viewBox="0 0 640 300" role="img" aria-label="Gráfico comparando vendas sem processo, instáveis, com vendas usando o método, em crescimento">
+      <g stroke="var(--line)" stroke-width="1">
+        <line x1="0" y1="70" x2="640" y2="70"/><line x1="0" y1="140" x2="640" y2="140"/><line x1="0" y1="210" x2="640" y2="210"/><line x1="0" y1="280" x2="640" y2="280"/>
+      </g>
+      <path class="line draw" stroke="var(--bad)" d="M0,210 L90,180 L180,232 L270,190 L360,236 L450,196 L540,224 L640,205"/>
+      <path class="line draw" stroke="url(#g)" d="M0,214 L90,196 L180,170 L270,142 L360,112 L450,86 L540,58 L640,40"/>
+      <circle class="dot" cx="640" cy="40" r="6" fill="var(--gold)"/>
+      <defs><linearGradient id="g" x1="0" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--gold-deep)"/><stop offset="1" stop-color="#f6e4ad"/></linearGradient></defs>
+    </svg>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:13px">Ilustração do padrão que o método gera: menos sobe e desce, mais crescimento constante.</p>
+  </div>
+</div></section>
+
+<section class="sec-line"><div class="wrap">
+  <span class="eyebrow reveal">O diferencial que ninguém copia</span>
+  <h2 class="reveal" style="margin-top:10px">Não é só mastermind. <span class="gold-text">É um software acompanhando o seu time.</span></h2>
+  <p class="kicker reveal">Ao entrar, a sua empresa ganha o próprio ambiente d'O Protocolo Comercial. E a gente acompanha a produção do seu time por ali, todo dia. A cobrança é sobre o número que aparece na tela, não sobre o que você conta.</p>
   <div class="grid c2">
-    <div class="card"><span class="ic">Dentro do sistema</span><h3>A sua empresa, organizada</h3><ul class="clean"><li>CRM com funis de SDR, Closer e CS.</li><li>Cadências de prospecção e régua de follow-up prontas.</li><li>Scripts e matriz de objeções pra plugar.</li><li>Academia com 122 aulas, prova e certificação.</li><li>Meta diária por vendedor e relatório de atividade.</li></ul></div>
-    <div class="card"><span class="ic">O que muda pra você</span><h3>Cobrança sobre número real</h3><ul class="clean"><li>A gente vê quem ligou, quem parou, qual meta ficou pra trás.</li><li>A conversa semanal é sobre dado que apareceu na tela.</li><li>Você sai da aula e aplica no mesmo dia, com o time junto.</li><li>No fim do mês dá pra provar o que mudou, não prometer.</li></ul></div>
+    <div class="card reveal">
+      <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 18v3M16 18v3M6 21h12"/></svg></span>
+      <h3>A sua empresa, organizada por dentro</h3>
+      <ul class="clean"><li>CRM com funis de SDR, Closer e CS.</li><li>Cadências de prospecção e régua de follow-up prontas.</li><li>Scripts e matriz de objeções pra plugar.</li><li>Academia com 122 aulas, prova e certificação.</li><li>Meta diária por vendedor e relatório de atividade.</li></ul>
+    </div>
+    <div class="card reveal">
+      <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M21 7v5h-5"/></svg></span>
+      <h3>Cobrança sobre número real</h3>
+      <ul class="clean"><li>A gente vê quem ligou, quem parou, qual meta ficou pra trás.</li><li>A conversa semanal é sobre o dado que apareceu na tela.</li><li>Você sai da aula e aplica no mesmo dia, com o time junto.</li><li>No fim do mês dá pra provar o que mudou, não prometer.</li></ul>
+    </div>
   </div>
-  <p style="margin-top:22px;font-family:var(--display);font-size:clamp(20px,3vw,27px);line-height:1.25;font-style:italic;max-width:30ch">Os outros te dão acesso a conteúdo. A Cúpula te entrega o comercial funcionando, com a prova na tela.</p>
 </div></section>
 
-<section id="recebe"><div class="wrap">
-  <span class="eyebrow">O que você e seu time recebem</span>
-  <h2>Toda semana, todo mês e todo dia tem entrega.</h2>
+<section class="dinner"><div class="wrap narrow">
+  <svg class="candle reveal" viewBox="0 0 48 48" fill="none"><path d="M24 6c3 4 1 7-1 9-3-2-2-6 1-9z" fill="var(--gold)"/><path d="M24 15c2 3 0 5-1 6-2-1-2-4 1-6z" fill="#f6e4ad"/><rect x="19" y="20" width="10" height="22" rx="2" fill="url(#cg)"/><defs><linearGradient id="cg" x1="19" y1="20" x2="29" y2="42"><stop stop-color="#efe0b4"/><stop offset="1" stop-color="#b4882c"/></linearGradient></defs></svg>
+  <span class="eyebrow reveal" style="display:block;text-align:center">A experiência</span>
+  <h2 class="reveal" style="margin-top:10px">Um jantar por mês que, sozinho, já vale o ano.</h2>
+  <p class="lead reveal">Uma vez por mês, na casa do Felipe, no Lago Norte. Chef renomado, uma palestra de vendas e uma mesa com donos no seu nível. É onde a aula vira conversa, e onde dono fecha negócio com dono. A maioria dos masterminds te manda um link. A Cúpula te senta à mesa.</p>
+  <div class="dinner-grid">
+    <div class="dcard reveal"><span class="em">🍷</span><h3>Chef renomado</h3><p>Um jantar à altura da mesa, não um coffee break. A experiência começa no prato.</p></div>
+    <div class="dcard reveal"><span class="em">🎤</span><h3>Palestra de vendas</h3><p>Um conteúdo exclusivo do Felipe a cada jantar, que você não vê em lugar nenhum.</p></div>
+    <div class="dcard reveal"><span class="em">🤝</span><h3>Mesa de donos</h3><p>Networking de verdade, com gente que decide. Indicação e parceria nascem aqui.</p></div>
+  </div>
+  <p class="place reveal">Lago Norte · Brasília · uma mesa, poucas cadeiras, por mês.</p>
+</div></section>
+
+<section class="sec-line"><div class="wrap">
+  <span class="eyebrow reveal">O que você e seu time recebem</span>
+  <h2 class="reveal" style="margin-top:10px">Toda semana, todo mês e todo dia <span class="gold-text">tem entrega.</span></h2>
   <div class="grid c2">
-    <div class="card"><span class="ic">Toda quarta</span><h3>Aula ao vivo + tira-dúvidas</h3><p>Das 9h às 10h30, aula de vendas comigo, um tema por semana. Das 10h30 ao meio-dia, hot seat: você traz o seu caso real e sai com a resposta.</p></div>
-    <div class="card"><span class="ic">Todo mês</span><h3>Jantar na minha casa</h3><p>Com um chef renomado, uma palestra de vendas e networking de dono pra dono. A experiência faz parte do produto, e é onde os melhores negócios nascem.</p></div>
-    <div class="card"><span class="ic">Todo dia</span><h3>Supervisão e follow-up</h3><p>Um acompanhamento diário dos números do seu time, puxando o que ficou pra trás, mais um encontro individual por mês pra ajustar o seu plano.</p></div>
-    <div class="card"><span class="ic">A empresa toda</span><h3>Três trilhas de treino</h3><p>Formação com certificado pra equipe (SDR, Closer, CS), pro gestor comercial e pra liderança. Você não vem sozinho, vem com o time.</p></div>
-  </div>
-  <div class="card" style="margin-top:16px"><span class="ic">E ainda vai junto</span><div class="grid c2" style="margin-top:0">
-    <ul class="clean"><li>Biblioteca de scripts, cadências e apresentações prontas.</li><li>Matriz de objeções, calculadora de meta e playbook por cargo.</li></ul>
-    <ul class="clean"><li>Certificação por trilha, que vira selo de contratação do seu time.</li><li>Grupo de networking de membros, com indicação e parceria entre donos.</li></ul>
-  </div></div>
-</div></section>
-
-<section><div class="wrap">
-  <span class="eyebrow">Pra quem é</span>
-  <h2>Isso serve pra você?</h2>
-  <div class="grid c2">
-    <div class="card"><h3>Entra bem</h3><ul class="clean"><li>Dono ou gestor com time comercial de 3 a 20 vendedores.</li><li>Já vende, mas sem previsibilidade e sem processo claro.</li><li>Quer cobrar o time por número, não no grito.</li><li>Valoriza experiência, networking e acesso direto a mim.</li></ul></div>
-    <div class="card"><h3>Não é pra agora</h3><ul class="clean no"><li>Quem ainda não tem time de vendas nem quer montar.</li><li>Quem procura curso barato e gravado pra assistir sozinho.</li><li>Quem não vai aplicar nem trazer o time junto.</li></ul></div>
+    <div class="card reveal"><span class="mono">Toda quarta</span><h3>Aula ao vivo + hot seat</h3><p>Das 9h às 10h30, aula de vendas com o Felipe. Das 10h30 ao meio-dia, você traz o seu caso real e sai com a resposta.</p></div>
+    <div class="card reveal"><span class="mono">Todo dia</span><h3>Supervisão do seu time</h3><p>Acompanhamento diário dos números, puxando quem ficou pra trás. Mais um encontro individual por mês pra ajustar o plano.</p></div>
+    <div class="card reveal"><span class="mono">A empresa toda</span><h3>3 trilhas com certificação</h3><p>Formação da equipe (SDR, Closer, CS), do gestor e da liderança, com prova e selo. Você não vem sozinho, vem com o time.</p></div>
+    <div class="card reveal"><span class="mono">Sempre</span><h3>Biblioteca pronta</h3><p>Scripts, cadências, matriz de objeções, apresentações, calculadora de meta e playbook por cargo, pra plugar na sua operação.</p></div>
   </div>
 </div></section>
 
-<section id="vaga"><div class="wrap">
-  <span class="eyebrow">As vagas e o investimento</span>
-  <h2>A turma fundadora entra pelo menor preço que vai existir.</h2>
-  <p class="sub">São 25 vagas na primeira turma, apresentadas no jantar de lançamento. Quem entra como fundador trava o valor por 2 anos.</p>
+<section id="vaga" class="sec-line"><div class="wrap">
+  <span class="eyebrow reveal">As vagas</span>
+  <h2 class="reveal" style="margin-top:10px">A turma fundadora entra pelo <span class="gold-text">menor preço que vai existir.</span></h2>
+  <p class="kicker reveal">São 25 vagas na primeira turma, apresentadas no jantar de lançamento. Quem entra como fundador trava o valor por 2 anos. Depois disso, o preço sobe e não volta.</p>
   <div class="plans">
-    <div class="plan hot">
+    <div class="plan hot reveal">
       <span class="pill">Turma fundadora · 25 vagas</span>
-      <div class="pn" style="margin-top:10px">Fundador</div>
+      <div class="pn">Fundador</div>
       <div class="amt">R$ 48 mil<small> /ano</small></div>
       <div class="cond">12x de R$ 4.000 · preço travado por 2 anos</div>
-      <ul class="clean"><li>Aula semanal + jantar mensal.</li><li>Sistema O Protocolo Comercial pra empresa toda.</li><li>3 trilhas de treino com certificação.</li><li>Supervisão diária + encontro individual mensal.</li><li>Entra no jantar de lançamento e vira case da marca.</li></ul>
-      <a class="btn block" href="#como">Quero minha vaga</a>
+      <ul class="clean"><li>Aula semanal + jantar mensal.</li><li>Sistema O Protocolo Comercial pra empresa toda.</li><li>3 trilhas de treino com certificação.</li><li>Supervisão diária + 1:1 mensal.</li><li>Entra no jantar de lançamento e vira case da marca.</li></ul>
+      <a class="btn block" href="#como">Quero minha vaga <span class="arw">→</span></a>
     </div>
-    <div class="plan">
+    <div class="plan reveal">
       <span class="pill">Depois do lançamento</span>
-      <div class="pn" style="margin-top:10px">Membro</div>
+      <div class="pn">Membro</div>
       <div class="amt">R$ 60 mil<small> /ano</small></div>
       <div class="cond">12x de R$ 5.500 ou à vista R$ 60 mil</div>
       <ul class="clean"><li>Tudo do mastermind, no preço cheio das turmas seguintes.</li><li>Mesma aula, mesmo jantar, mesma supervisão.</li></ul>
       <a class="btn ghost block" href="#como">Entrar na lista de espera</a>
     </div>
-    <div class="plan">
+    <div class="plan reveal">
       <span class="pill">Alto contato</span>
-      <div class="pn" style="margin-top:10px">Private</div>
+      <div class="pn">Private</div>
       <div class="amt">R$ 120 mil<small> /ano</small></div>
       <div class="cond">Poucas vagas · eu dentro da sua empresa</div>
-      <ul class="clean"><li>Tudo do mastermind.</li><li>Um dia de consultoria presencial por trimestre, na sua empresa.</li><li>Acompanhamento individual semanal e dois lugares no jantar.</li></ul>
+      <ul class="clean"><li>Tudo do mastermind.</li><li>Um dia de consultoria presencial por trimestre.</li><li>Acompanhamento semanal e dois lugares no jantar.</li></ul>
       <a class="btn ghost block" href="#como">Quero falar sobre o Private</a>
     </div>
   </div>
-  <p style="margin-top:18px;color:var(--muted);font-size:14px">Somado separado (sistema próprio, aula semanal, 3 trilhas, jantares, supervisão diária, certificação), isso passa fácil de R$ 150 mil. O preço de fundador é o convite pra quem quer resolver o comercial sem montar tudo sozinho.</p>
+  <div class="anchor-note reveal">Somado separado, isso passa fácil de <b>R$ 150 mil</b> por ano: sistema próprio, aula semanal, 3 trilhas, jantares, supervisão diária e certificação. O preço de fundador é o convite pra quem quer resolver o comercial sem montar tudo sozinho.</div>
 </div></section>
 
-<section id="como"><div class="wrap">
-  <span class="eyebrow">Como entrar</span>
-  <h2>A porta de entrada é o jantar de lançamento.</h2>
-  <p class="sub">A primeira turma é fechada e convidada. O processo é simples e rápido.</p>
+<section id="como" class="sec-line"><div class="wrap">
+  <span class="eyebrow reveal">Como entrar</span>
+  <h2 class="reveal" style="margin-top:10px">A porta de entrada é o jantar de lançamento.</h2>
   <div class="steps">
-    <div class="step"><h3>Candidatura</h3><p>Você se candidata e conta rapidamente da sua empresa e do seu time comercial.</p></div>
-    <div class="step"><h3>Conversa</h3><p>A gente conversa pra ver se faz sentido pro seu momento. Turma pequena, só entra quem encaixa.</p></div>
-    <div class="step"><h3>O jantar</h3><p>Sexta, 23 de janeiro de 2027, no Lago Norte. Jantar com chef, palestra e networking, e a apresentação da Cúpula.</p></div>
-    <div class="step"><h3>Turma fundadora</h3><p>Fechando ali, você entra pelo preço de fundador e começa a operação na semana seguinte.</p></div>
+    <div class="step reveal"><h3>Candidatura</h3><p>Você se candidata e conta rapidamente da sua empresa e do seu time.</p></div>
+    <div class="step reveal"><h3>Conversa</h3><p>A gente vê se faz sentido pro seu momento. Turma pequena, só entra quem encaixa.</p></div>
+    <div class="step reveal"><h3>O jantar</h3><p>Sexta, 23 de janeiro de 2027, no Lago Norte. Chef, palestra, networking e a apresentação da Cúpula.</p></div>
+    <div class="step reveal"><h3>Turma fundadora</h3><p>Fechando ali, você trava o preço de fundador e começa na semana seguinte.</p></div>
   </div>
-  <div class="final">
-    <h2>Vai ficar de fora da primeira turma?</h2>
-    <p style="max-width:40ch;margin:14px auto 0;color:var(--muted)">São 25 cadeiras no jantar de lançamento, e o preço de fundador existe uma vez só.</p>
-    <a class="btn" href="#vaga">Quero minha vaga</a>
-    <div class="seat"><span class="dot"></span> Turma fundadora aberta · 25 vagas · lançamento 23/01/2027</div>
-    <div class="contactbox">Candidatura e dúvidas: <b><a href="https://wa.me/5561999999999" style="color:inherit">(61) 99999-9999</a></b> · <b>contato@oprotocolocomercial.com.br</b></div>
+  <div class="final reveal">
+    <span class="eyebrow">O preço de fundador existe uma vez só</span>
+    <h2 style="margin-top:12px">Vai ficar de fora da primeira turma?</h2>
+    <p style="max-width:42ch;margin:14px auto 0;color:var(--soft)">São 25 cadeiras no jantar de lançamento. Quando fecharem, o próximo valor é o cheio.</p>
+    <a class="btn" href="#como">Quero minha vaga <span class="arw">→</span></a>
+    <div class="seats"><span class="pulse"></span> Turma fundadora aberta · 25 vagas · lançamento 23/01/2027</div>
+    <div class="contact">Candidatura e dúvidas: <b><a href="https://wa.me/5561999999999" style="color:inherit">(61) 99999-9999</a></b> · <b>contato@oprotocolocomercial.com.br</b></div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <span class="eyebrow">Perguntas que todo mundo faz</span>
-  <h2>Antes de se candidatar</h2>
-  <details><summary>Preciso levar meu time inteiro?</summary><p>O mastermind é pensado pra empresa, não só pro dono. As trilhas de treino e o sistema são pro seu time todo. Você participa das aulas e dos jantares, e o time trabalha dentro do sistema com a gente acompanhando.</p></details>
-  <details><summary>Quanto tempo por semana isso toma?</summary><p>A aula ao vivo é uma manhã por semana, na quarta. O resto é a sua operação rodando no sistema com acompanhamento. Não é mais um curso pra você assistir sozinho de madrugada.</p></details>
-  <details><summary>E se eu não tiver um time grande ainda?</summary><p>Se você já tem pelo menos alguns vendedores e quer estruturar, encaixa. Se ainda não tem time comercial nenhum, melhor conversar antes, porque o foco aqui é fazer o seu comercial render de verdade.</p></details>
-  <details><summary>Como funciona o pagamento?</summary><p>O preço de fundador é R$ 48 mil no ano, em 12 vezes de R$ 4.000, travado por 2 anos. Depois do lançamento, o valor passa pra R$ 60 mil.</p></details>
-  <details><summary>O jantar é obrigatório?</summary><p>O jantar é um dos melhores momentos da Cúpula, pelo conteúdo e pelo networking. É onde donos fecham negócio entre si. Dá pra participar quando puder, mas é feito pra você não querer perder.</p></details>
+<section class="sec-line"><div class="wrap narrow">
+  <span class="eyebrow reveal">Perguntas que todo mundo faz</span>
+  <h2 class="reveal" style="margin-top:10px">Antes de se candidatar</h2>
+  <div class="reveal">
+    <details><summary>Preciso levar meu time inteiro?</summary><p>O mastermind é pensado pra empresa, não só pro dono. As trilhas e o sistema são pro seu time todo. Você participa das aulas e dos jantares, e o time trabalha dentro do sistema com a gente acompanhando.</p></details>
+    <details><summary>Quanto tempo por semana isso toma?</summary><p>A aula ao vivo é uma manhã por semana, na quarta. O resto é a sua operação rodando no sistema com acompanhamento. Não é mais um curso pra você assistir sozinho de madrugada.</p></details>
+    <details><summary>E se eu não tiver um time grande ainda?</summary><p>Se você já tem alguns vendedores e quer estruturar, encaixa. Se ainda não tem time comercial nenhum, melhor conversar antes, porque o foco aqui é fazer o seu comercial render de verdade.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>O preço de fundador é R$ 48 mil no ano, em 12 vezes de R$ 4.000, travado por 2 anos. Depois do lançamento, o valor passa pra R$ 60 mil.</p></details>
+  </div>
 </div></section>
 
 <footer class="foot"><div class="wrap">
-  <strong>Cúpula</strong> · o mastermind de vendas d'O Protocolo Comercial. Turma fundadora com lançamento em 23 de janeiro de 2027, no Lago Norte.
+  <strong class="gold-text">Cúpula</strong> · o mastermind de vendas d'O Protocolo Comercial. Turma fundadora com lançamento em 23 de janeiro de 2027, no Lago Norte.
 </div></footer>
 
+<script>
+document.body.classList.add("js");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.16});
+document.querySelectorAll(".reveal, .chart .draw, .chart .dot").forEach(function(el){io.observe(el);});
+/* contadores */
+function animateCount(el){
+  var end=parseFloat(el.getAttribute("data-count"))||0, pre=el.getAttribute("data-prefix")||"", suf=el.getAttribute("data-suffix")||"", t0=null, dur=1200;
+  function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);var e=1-Math.pow(1-p,3);var val=Math.round(end*e);el.textContent=pre+val.toLocaleString("pt-BR")+suf;if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);co.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(function(el){co.observe(el);});
+/* fallback: se o observer não disparar, mostra tudo */
+setTimeout(function(){document.querySelectorAll(".reveal:not(.in)").forEach(function(el){el.classList.add("in");});},2600);
+</script>
 </body>
 </html>
