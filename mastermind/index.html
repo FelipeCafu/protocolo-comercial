@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cúpula · O Protocolo Comercial</title>
-<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Implanta o processo comercial, treina o seu time e acompanha o número todo dia, dentro de um sistema próprio. Aula toda semana e jantar todo mês na casa do Felipe. Turma fundadora, vagas limitadas, 23 de janeiro de 2027.">
+<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Implanta o processo comercial, treina o seu time, cobra o número todo dia e entrega resultado. Aula toda semana e jantar todo mês na casa do Felipe. Turma fundadora, vagas limitadas, 23 de janeiro de 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* Cúpula — landing cinematográfica dourada, DINÂMICA: pouco texto, movimento constante, efeito de digitação, chips que surgem, marquee e transformação bruto→cristal. Mobile-first. Sem preços. */
+/* Cúpula — landing cinematográfica dourada, DINÂMICA e com fotos. Largura cheia, cards que entram voando (flash), digitação, chips, marquee, barras por mês e motor de crescimento. Mobile-first. Sem preços. */
 :root{
   --bg:#0a0806; --bg-2:#0f0b07; --surface:#15110a; --surface-2:#1b150d;
   --ink:#f4ead3; --soft:#cdbf9f; --muted:#9a8c70; --line:#2a2114; --line-2:#352914;
@@ -21,8 +21,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
-.narrow{max-width:900px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 22px}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.015em}
 h2{font-size:clamp(28px,5vw,48px)}
 h3{font-size:clamp(19px,2.6vw,24px);letter-spacing:-.01em}
@@ -36,14 +35,12 @@ a{color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2);box-shadow:none;font-weight:700}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .btn.block{display:flex;justify-content:center;width:100%}
-/* aurora bg */
 .aura{position:fixed;inset:0;z-index:-2;background:
   radial-gradient(60% 50% at 78% 8%,rgba(227,193,115,.14),transparent 60%),
   radial-gradient(55% 45% at 12% 22%,rgba(180,136,44,.12),transparent 60%),
   radial-gradient(70% 60% at 50% 110%,rgba(217,169,78,.10),transparent 60%),
   var(--bg)}
 .grain{position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:3px 3px}
-/* NAV */
 nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;height:62px;gap:14px}
 .brand{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.01em;white-space:nowrap}
@@ -56,12 +53,12 @@ nav .cta-sm a{font-size:14.5px;padding:11px 20px}
 .seal .pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 var(--gold-glow);animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--gold-glow)}70%{box-shadow:0 0 0 10px rgba(227,193,115,0)}100%{box-shadow:0 0 0 0 rgba(227,193,115,0)}}
 .hero-grid{display:grid;gap:30px;align-items:center;margin-top:22px}
-@media(min-width:900px){.hero-grid{grid-template-columns:1.08fr .92fr}}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.06fr .94fr}}
 .hero h1{font-size:clamp(40px,6.8vw,72px);font-weight:600;margin:0;max-width:13ch}
-.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--soft);max-width:44ch;margin-top:18px}
-.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .lead{font-size:clamp(18px,2.2vw,21px);color:var(--soft);max-width:46ch;margin-top:18px}
+.badge-ok{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:999px;padding:7px 14px;background:rgba(227,193,115,.06)}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero .micro{margin-top:14px;font-size:13.5px;color:var(--muted)}
-/* dashboard mockup + chips que surgem */
 .device{position:relative;perspective:1400px}
 .screen{position:relative;background:linear-gradient(165deg,#191308,#0d0a06);border:1px solid var(--line-2);border-radius:18px;padding:18px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(227,193,115,.06),inset 0 1px 0 rgba(255,255,255,.04);transform:rotateY(-11deg) rotateX(5deg);animation:float 7s ease-in-out infinite}
 @keyframes float{0%,100%{transform:rotateY(-11deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-9deg) rotateX(4deg) translateY(-10px)}}
@@ -82,16 +79,16 @@ nav .cta-sm a{font-size:14.5px;padding:11px 20px}
 .chip .ok{color:var(--ok);font-weight:900}
 .chip.c1{top:-6px;left:-14px}.chip.c2{bottom:46px;right:-18px}.chip.c3{bottom:-10px;left:26px}
 @media(max-width:560px){.chip.c1{left:0}.chip.c2{right:0}}
-/* strip counters */
+/* strip */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2)}
 .strip .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:22px}
 @media(min-width:720px){.strip .wrap{grid-template-columns:repeat(4,1fr)}}
 .stat .n{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);font-weight:600;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
 .stat .l{font-size:12.5px;color:var(--muted);margin-top:5px;max-width:22ch}
-/* SECTIONS — ritmo apertado */
+/* SECTIONS */
 section{padding:46px 0;position:relative}
 .sec-line{border-top:1px solid var(--line)}
-.kicker{color:var(--soft);max-width:46ch;margin-top:10px;font-size:clamp(16px,2vw,18px)}
+.kicker{color:var(--soft);max-width:48ch;margin-top:10px;font-size:clamp(16px,2vw,18px)}
 .grid{display:grid;gap:14px;margin-top:24px}
 @media(min-width:720px){.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}}
 .card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -100,37 +97,62 @@ section{padding:46px 0;position:relative}
 .card .ic svg{width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:1.7}
 .card h3{margin-bottom:6px}
 .card p{margin:0;color:var(--soft);font-size:15px}
-/* caret de digitação */
+/* cabeçalho de seção em 2 colunas (ocupa a largura toda) */
+.sec-head{display:grid;gap:14px}
+@media(min-width:860px){.sec-head{grid-template-columns:1.25fr .75fr;align-items:end;gap:28px}}
+.sec-head .support{border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,rgba(227,193,115,.05),transparent);color:var(--soft);font-size:15px}
+.sec-head .support b{color:var(--gold)}
+.up{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--gold);font-size:14px}
+/* caret */
 .caret::after{content:"";display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:3px;vertical-align:-2px;animation:blink .9s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-/* listas que digitam linha a linha */
+/* listas que entram linha a linha */
 ul.type-list{list-style:none;margin:12px 0 0;padding:0}
-ul.type-list li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);opacity:0;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease}
+ul.type-list li{position:relative;padding:8px 0 8px 28px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);opacity:0;transform:translateX(-6px);transition:opacity .35s ease,transform .35s ease}
 ul.type-list li.in{opacity:1;transform:none}
 ul.type-list li:first-child{border-top:0}
-ul.type-list li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+ul.type-list li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
 ul.no li::before{background:var(--bad);border-radius:50%;transform:none}
-/* pain — compacto */
-.pain-quote{font-family:var(--display);font-style:italic;font-size:clamp(23px,4.2vw,38px);font-weight:500;line-height:1.14;max-width:18ch;margin:10px 0 0}
-.mini-cards{display:grid;gap:12px;margin-top:22px}
-@media(min-width:720px){.mini-cards{grid-template-columns:repeat(3,1fr)}}
-.mini-card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);font-size:14.5px;color:var(--soft)}
-.mini-card b{color:var(--ink)}
+/* fly-in estilo flash */
+.fly{opacity:1;transform:none}
+body.js .fly{opacity:0;transition:opacity .7s ease,transform .75s cubic-bezier(.2,.9,.25,1.12)}
+body.js .fly.L{transform:translateX(-90px) rotate(-2.5deg)}
+body.js .fly.R{transform:translateX(90px) rotate(2.5deg)}
+body.js .fly.U{transform:translateY(60px)}
+body.js .fly.in{opacity:1;transform:none}
 /* EMO */
-.emo h2{max-width:14ch}
-.emo .q{font-family:var(--display);font-size:clamp(28px,5.2vw,50px);font-weight:600;line-height:1.05;max-width:15ch}
-.emo .small{color:var(--soft);font-size:clamp(16px,2vw,18px);max-width:40ch;margin-top:10px}
-.want{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.want .w{display:inline-flex;align-items:center;gap:10px;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));background:linear-gradient(180deg,rgba(227,193,115,.06),transparent);border-radius:14px;padding:13px 18px;font-weight:700;font-size:15.5px;opacity:0;transform:translateY(10px) scale(.95);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.emo-grid{display:grid;gap:22px;margin-top:14px;align-items:center}
+@media(min-width:860px){.emo-grid{grid-template-columns:1fr 1fr;gap:34px}}
+.emo .q{font-family:var(--display);font-size:clamp(28px,5vw,48px);font-weight:600;line-height:1.05;max-width:15ch}
+.emo .small{color:var(--soft);font-size:clamp(16px,2vw,18px);max-width:40ch;margin-top:12px}
+.chart26{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:18px 16px 12px}
+.chart26 .row{display:flex;align-items:flex-end;gap:9px;height:130px}
+.chart26 .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.chart26 .col i{display:block;width:100%;background:linear-gradient(180deg,var(--bad),#7a3a2a);border-radius:5px 5px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.chart26.in .col i{transform:scaleY(1)}
+.chart26 .m{text-align:center;font-size:11px;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.05em}
+.chart26 .cap{font-size:12px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:8px}
+.chart26 .cap .dn{color:var(--bad);font-weight:800}
+.want-block{margin-top:34px;text-align:center}
+.want-block .q{margin:0 auto}
+.want{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+@media(min-width:720px){.want{grid-template-columns:repeat(4,1fr)}}
+.want .w{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));background:linear-gradient(180deg,rgba(227,193,115,.06),transparent);border-radius:16px;padding:20px 14px;font-weight:700;font-size:15px;opacity:0;transform:translateY(14px) scale(.94);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 .want .w.in{opacity:1;transform:none}
-.want .w .e{font-size:22px}
-.emo .punch{font-family:var(--display);font-size:clamp(22px,3.4vw,32px);font-weight:600;margin-top:26px;color:var(--ink);max-width:22ch}
-.emo .after{color:var(--soft);font-size:16px;margin-top:12px;max-width:48ch}
-/* mini barras 2026 (queda) */
-.bars26{display:flex;align-items:flex-end;gap:8px;height:70px;margin-top:18px;max-width:280px}
-.bars26 span{flex:1;background:linear-gradient(180deg,var(--bad),#7a3a2a);border-radius:4px 4px 0 0;transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.bars26.in span{transform:scaleY(1)}
-/* proof chart — bruto vira cristal */
+.want .w .e{font-size:30px}
+.emo .punch{font-family:var(--display);font-size:clamp(24px,4vw,40px);font-weight:600;margin:34px auto 0;color:var(--ink);max-width:24ch;text-align:center}
+.emo .after{color:var(--soft);font-size:16.5px;margin:12px auto 0;max-width:56ch;text-align:center}
+/* PAIN */
+.pain-grid{display:grid;gap:22px;align-items:center;margin-top:14px}
+@media(min-width:860px){.pain-grid{grid-template-columns:1fr 1fr;gap:34px}}
+.pain-quote{font-family:var(--display);font-style:italic;font-size:clamp(26px,4.4vw,42px);font-weight:500;line-height:1.12;margin:0}
+.pain-expl{color:var(--soft);font-size:clamp(16px,2vw,18px)}
+.pain-expl b{color:var(--ink)}
+.mini-cards{display:grid;gap:12px;margin-top:24px}
+@media(min-width:720px){.mini-cards{grid-template-columns:repeat(3,1fr)}}
+.mini-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);font-size:14.5px;color:var(--soft)}
+.mini-card b{color:var(--ink)}
+/* proof chart */
 .proof{position:relative;background:linear-gradient(180deg,var(--bg-2),var(--surface));border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:24px;overflow:hidden}
 .chart-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:600}
 .chart-legend b{display:inline-flex;align-items:center;gap:8px;color:var(--soft)}
@@ -139,35 +161,44 @@ svg.chart{width:100%;height:auto;display:block}
 .chart path.line{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .chart .draw{stroke-dasharray:1600;stroke-dashoffset:1600;transition:stroke-dashoffset 1.9s ease}
 .chart .draw.in{stroke-dashoffset:0}
-.chart .spark{opacity:0;transform-origin:center;transition:opacity .5s ease 1.6s}
+.chart .spark{opacity:0;transition:opacity .5s ease 1.6s}
 .chart .spark.in{opacity:1;animation:twinkle 2.2s ease-in-out 1.6s infinite}
 @keyframes twinkle{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
-.proof .cristal{position:absolute;top:20px;right:22px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .5s ease 1.4s}
-.proof .cristal.in{opacity:1}
+.proof .motor{position:absolute;top:20px;right:22px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .5s ease 1.4s}
+.proof .motor.in{opacity:1}
 /* MARQUEE */
-.marq{position:relative;overflow:hidden;margin-top:22px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq{position:relative;overflow:hidden;margin-top:14px;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .marq-track{display:flex;gap:12px;width:max-content;animation:scrollx 30s linear infinite}
+.marq.rev .marq-track{animation-direction:reverse;animation-duration:36s}
 .marq:hover .marq-track{animation-play-state:paused}
 @keyframes scrollx{to{transform:translateX(-50%)}}
 .pill2{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line));background:linear-gradient(180deg,var(--surface),var(--bg-2));border-radius:999px;padding:11px 18px;font-weight:700;font-size:14.5px;color:var(--ink)}
 .pill2 .d{width:7px;height:7px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+/* fotos */
+.ph{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.15),rgba(10,8,6,.62)),linear-gradient(0deg,rgba(227,193,115,.1),transparent 45%)}
 /* DINNER */
 .dinner{position:relative;background:
   radial-gradient(70% 90% at 50% 0%,rgba(227,193,115,.14),transparent 55%),
-  radial-gradient(50% 70% at 50% 110%,rgba(180,120,40,.12),transparent),
   linear-gradient(180deg,#0e0a06,#0a0705);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dinner::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 38px,rgba(227,193,115,.03) 39px,transparent 40px);pointer-events:none}
 .dinner .wrap{position:relative}
-.candle{width:52px;height:52px;margin:0 auto 8px;display:block}
-.dinner h2{text-align:center;max-width:20ch;margin:0 auto}
-.dinner .lead{text-align:center;color:var(--soft);max-width:42ch;margin:12px auto 0;font-size:clamp(16px,2.1vw,19px)}
-.dinner-grid{display:grid;gap:14px;margin-top:28px}
+.dinner-hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line-2);margin-bottom:26px;min-height:240px}
+.dinner-hero img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+.dinner-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.2),rgba(10,8,6,.82))}
+.dinner-hero .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 24px;z-index:2}
+.dinner-hero .eyebrow{display:block}
+.dinner-hero h2{max-width:20ch;margin:8px 0 0}
+.dinner-hero p{color:var(--soft);max-width:48ch;margin:10px 0 0;font-size:clamp(15px,2vw,18px)}
+.dinner-grid{display:grid;gap:14px}
 @media(min-width:720px){.dinner-grid{grid-template-columns:repeat(3,1fr)}}
-.dcard{text-align:center;padding:22px 18px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));border-radius:16px;background:linear-gradient(180deg,rgba(227,193,115,.05),transparent)}
-.dcard .em{font-size:28px;display:block;margin-bottom:8px}
-.dcard h3{font-size:18px}
-.dcard p{color:var(--soft);font-size:14px;margin:5px 0 0}
-.dinner .guest{text-align:center;max-width:50ch;margin:24px auto 0;padding:15px 20px;border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;color:var(--soft);font-size:15px}
+.dcard{border:1px solid color-mix(in srgb,var(--gold) 20%,var(--line));border-radius:16px;overflow:hidden;background:var(--surface)}
+.dcard .thumb{position:relative;height:150px}
+.dcard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dcard .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(21,17,10,.9))}
+.dcard .thumb .tg{position:absolute;left:14px;bottom:10px;font-family:var(--display);font-size:18px;font-weight:600;z-index:2}
+.dcard .body{padding:14px 16px 18px;color:var(--soft);font-size:14px}
+.dinner .guest{text-align:center;max-width:52ch;margin:24px auto 0;padding:15px 20px;border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;color:var(--soft);font-size:15px}
 .dinner .guest b{color:var(--gold)}
 .dinner .place{text-align:center;margin-top:16px;font-size:13.5px;color:var(--muted)}
 /* FIT */
@@ -175,27 +206,41 @@ svg.chart{width:100%;height:auto;display:block}
 @media(min-width:820px){.fit-grid{grid-template-columns:1fr 1fr}}
 .fit{border-radius:18px;padding:22px;border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg-2))}
 .fit.yes{border-color:color-mix(in srgb,var(--gold) 45%,var(--line));box-shadow:0 30px 70px -40px var(--gold-glow)}
-.fit .tt{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:10px}
+.fit .tt{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:6px}
 .fit.yes .tt{color:var(--gold)}.fit.no .tt{color:var(--bad)}
-.fit-note{margin-top:18px;color:var(--soft);font-size:15.5px;max-width:52ch}
+.fit .sub{color:var(--muted);font-size:13px;margin:0 0 4px}
+.fit.yes ul.type-list li{font-weight:600}
+.fit.yes ul.type-list li::before{animation:dpulse 1.8s ease-in-out infinite}
+.fit.yes ul.type-list li:nth-child(2)::before{animation-delay:.35s}
+.fit.yes ul.type-list li:nth-child(3)::before{animation-delay:.7s}
+.fit.yes ul.type-list li:nth-child(4)::before{animation-delay:1.05s}
+@keyframes dpulse{0%,100%{box-shadow:0 0 0 0 var(--gold-glow)}50%{box-shadow:0 0 0 6px rgba(227,193,115,0)}}
+.fit-note{margin-top:18px;color:var(--soft);font-size:15.5px;max-width:54ch}
 .fit-note b{color:var(--gold)}
 /* VAGA */
-.founder{position:relative;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:20px;padding:28px;margin-top:24px;background:linear-gradient(180deg,var(--surface-2),var(--bg-2));box-shadow:0 34px 80px -44px var(--gold-glow)}
+.founder{position:relative;border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:20px;padding:28px;margin-top:24px;background:linear-gradient(180deg,var(--surface-2),var(--bg-2));box-shadow:0 34px 80px -44px var(--gold-glow);display:grid;gap:24px}
+@media(min-width:860px){.founder{grid-template-columns:1.25fr .75fr;align-items:center;gap:34px}}
 .founder .pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:999px;padding:5px 13px}
-.founder h3{margin:12px 0 2px;font-size:clamp(21px,3vw,27px);max-width:20ch}
+.founder h3{margin:12px 0 4px;font-size:clamp(22px,3.2vw,30px);max-width:20ch}
+.founder ul.type-list li{font-size:16.5px;padding:11px 0 11px 30px}
+.founder ul.type-list li::before{top:17px;width:9px;height:9px}
+.cta-panel{border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:16px;padding:22px;text-align:center;background:radial-gradient(90% 90% at 50% 0,rgba(227,193,115,.12),transparent)}
+.cta-panel .mini-l{font-size:13px;color:var(--muted);margin-bottom:12px}
 .anchor-note{margin-top:18px;padding:16px 18px;border:1px dashed color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:14px;color:var(--soft);font-size:14.5px}
 .anchor-note b{color:var(--gold)}
 /* STEPS */
 .steps{counter-reset:s;display:grid;gap:12px;margin-top:24px}
 @media(min-width:720px){.steps{grid-template-columns:repeat(4,1fr)}}
-.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface)}
+.step{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);transition:transform .18s ease,border-color .18s ease}
+.step:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--gold) 38%,var(--line))}
 .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-size:28px;font-weight:700;color:var(--gold);display:block;line-height:1;opacity:.9}
 .step h3{font-size:16.5px;margin:8px 0 4px}.step p{color:var(--soft);font-size:13.5px;margin:0}
 /* FAQ */
-details{border:1px solid var(--line);border-radius:14px;padding:2px 20px;background:var(--surface);margin-top:10px}
+details{border:1px solid var(--line);border-radius:14px;padding:2px 20px;background:var(--surface);margin-top:10px;transition:border-color .18s ease}
+details[open]{border-color:color-mix(in srgb,var(--gold) 34%,var(--line))}
 details summary{cursor:pointer;list-style:none;font-weight:700;padding:15px 0;font-size:16px}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";float:right;color:var(--gold);font-weight:700;font-size:22px;line-height:1}
+details summary::after{content:"+";float:right;color:var(--gold);font-weight:700;font-size:22px;line-height:1;transition:transform .2s ease}
 details[open] summary::after{content:"\2013"}
 details p{color:var(--soft);font-size:14.5px;padding-bottom:10px;margin:0}
 /* FINAL */
@@ -212,7 +257,7 @@ footer.foot{padding:28px 0 56px;color:var(--muted);font-size:13px;border-top:1px
 body.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 body.js .reveal.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal,.chip,.want .w,ul.type-list li{opacity:1!important;transform:none!important}html{scroll-behavior:auto}.chart .draw{stroke-dashoffset:0!important}.bars26 span{transform:scaleY(1)!important}.caret::after{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal,.chip,.want .w,ul.type-list li,.fly{opacity:1!important;transform:none!important}html{scroll-behavior:auto}.chart .draw{stroke-dashoffset:0!important}.chart26 .col i{transform:scaleY(1)!important}.caret::after{display:none}}
 </style>
 </head>
 <body>
@@ -228,7 +273,8 @@ body.js .reveal.in{opacity:1;transform:none}
     <div>
       <span class="seal reveal"><span class="pulse"></span> Turma fundadora · vagas limitadas · 23 jan 2027</span>
       <h1 class="reveal" style="margin-top:18px">Vendas no grito viram <span class="gold-text">vendas previsíveis.</span></h1>
-      <p class="lead reveal">O mastermind que implanta o processo, treina o seu time e cobra o número todo dia.</p>
+      <p class="lead reveal">O mastermind que implanta o processo, treina o seu time, cobra o número todo dia e entrega resultado.</p>
+      <span class="badge-ok reveal">✓ Método comprovado em várias empresas</span>
       <div class="cta-row reveal">
         <a class="btn" href="https://wa.me/5561999999999?text=Ol%C3%A1%20Felipe%2C%20quero%20me%20candidatar%20%C3%A0%20turma%20fundadora%20da%20C%C3%BApula." target="_blank" rel="noopener">Quero minha vaga <span class="arw">→</span></a>
         <a class="btn ghost" href="#metodo">Como funciona</a>
@@ -269,43 +315,66 @@ body.js .reveal.in{opacity:1;transform:none}
   <div class="stat reveal"><div class="n" data-count="1">0</div><div class="l">jantar por mês</div></div>
 </div></div>
 
-<section class="emo sec-line"><div class="wrap narrow">
+<section class="emo sec-line"><div class="wrap">
   <span class="eyebrow reveal">Uma pergunta honesta</span>
-  <p class="q reveal gold-text" style="margin-top:10px">Como foi o seu 2026?</p>
-  <div class="bars26 reveal"><span style="height:85%"></span><span style="height:55%"></span><span style="height:70%"></span><span style="height:45%"></span><span style="height:60%"></span><span style="height:38%"></span></div>
-  <p class="small reveal">Cresceu pouco? Vendeu no susto, um mês bom e dois ruins?</p>
-  <p class="q reveal" style="margin-top:30px">E o que você quer <span class="gold-text">pra 2027?</span></p>
-  <div class="want reveal" data-stagger>
-    <span class="w"><span class="e">✈️</span> A viagem</span>
-    <span class="w"><span class="e">🏠</span> A casa</span>
-    <span class="w"><span class="e">👨‍👩‍👧</span> Tempo com a família</span>
-    <span class="w"><span class="e">📈</span> Crescer de verdade</span>
+  <div class="emo-grid">
+    <div class="reveal">
+      <p class="q gold-text">Como foi o seu 2026?</p>
+      <p class="small">Cresceu pouco? Vendeu no susto, um mês bom e dois ruins, sem saber de onde vinha o próximo cliente?</p>
+    </div>
+    <div class="chart26 reveal">
+      <div class="row">
+        <div class="col"><i style="height:72%;transition-delay:0s"></i><div class="m">jan</div></div>
+        <div class="col"><i style="height:54%;transition-delay:.1s"></i><div class="m">fev</div></div>
+        <div class="col"><i style="height:66%;transition-delay:.2s"></i><div class="m">mar</div></div>
+        <div class="col"><i style="height:42%;transition-delay:.3s"></i><div class="m">abr</div></div>
+        <div class="col"><i style="height:50%;transition-delay:.4s"></i><div class="m">mai</div></div>
+        <div class="col"><i style="height:36%;transition-delay:.5s"></i><div class="m">jun</div></div>
+      </div>
+      <div class="cap"><span class="dn">▼</span> sobe e desce, sem crescer de verdade</div>
+    </div>
   </div>
-  <p class="punch reveal" data-type>Com o comercial de hoje, você chega lá?</p>
-  <p class="after reveal">Se a resposta trava, falta o que ninguém te ensinou: processo rodando todo dia, com alguém cobrando o número.</p>
+  <div class="want-block">
+    <p class="q reveal" style="text-align:center">E o que você quer <span class="gold-text">pra 2027?</span></p>
+    <div class="want reveal" data-stagger>
+      <span class="w"><span class="e">✈️</span> A viagem dos sonhos</span>
+      <span class="w"><span class="e">🏡</span> Comprar uma casa melhor</span>
+      <span class="w"><span class="e">👨‍👩‍👧</span> Mais tempo pra família</span>
+      <span class="w"><span class="e">📈</span> Crescer sua empresa de verdade</span>
+    </div>
+    <p class="punch reveal" data-type>Com o comercial de hoje, você chega lá?</p>
+    <p class="after reveal">Se a resposta trava, falta o que ninguém te ensinou: processo rodando todo dia, com alguém cobrando o número.</p>
+  </div>
 </div></section>
 
-<section class="sec-line"><div class="wrap narrow">
+<section class="sec-line"><div class="wrap">
   <span class="eyebrow reveal">Você já viveu isso</span>
-  <p class="pain-quote reveal gold-text">Você pagou caro, assistiu, anotou. Nada mudou.</p>
+  <div class="pain-grid">
+    <p class="pain-quote reveal gold-text">Você já comprou curso online, pagou caro, assistiu tudo. E nada mudou.</p>
+    <p class="pain-expl reveal">Você anotou página por página, voltou animado pra empresa e, na correria, <b>nada foi pra prática</b>. O conteúdo era bom, mas ninguém implantou, ninguém acompanhou e ninguém cobrou. Resultado: você pagou pela informação e <b>ficou sozinho com ela</b>.</p>
+  </div>
   <div class="mini-cards">
-    <div class="mini-card reveal">A call era <b>uma vez por mês</b>. No resto, você sozinho.</div>
-    <div class="mini-card reveal">O grupo <b>esfriou em três semanas</b>. Virou figurinha.</div>
-    <div class="mini-card reveal">Ninguém olhou o seu número. <b>A conta chegou, o resultado não.</b></div>
+    <div class="mini-card reveal">A aula ficava gravada. <b>No dia a dia, você estava por conta própria.</b></div>
+    <div class="mini-card reveal">O grupo <b>esfriou em três semanas</b> e virou figurinha e bom dia.</div>
+    <div class="mini-card reveal">Ninguém olhou o número do seu time. <b>A conta chegou, o resultado não.</b></div>
   </div>
 </div></section>
 
 <section id="metodo" class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">A virada</span>
-  <h2 class="reveal" style="margin-top:8px">De bruto <span class="gold-text">a cristal.</span></h2>
-  <p class="kicker reveal">Sem processo, é no grito. Com processo e cobrança diária, vira uma linha que cresce.</p>
-  <div class="proof reveal">
-    <span class="cristal">✦ cristalizado</span>
-    <div class="chart-legend">
-      <b><span class="sw" style="background:var(--bad)"></span> No grito</b>
-      <b><span class="sw" style="background:var(--gold)"></span> Com o Protocolo</b>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">A virada</span>
+      <h2 class="reveal" style="margin-top:8px">Sem processo, você <span class="gold-text">não controla o resultado.</span></h2>
     </div>
-    <svg class="chart" viewBox="0 0 640 280" role="img" aria-label="Gráfico: vendas instáveis no grito contra vendas em crescimento com o método">
+    <div class="support reveal">Sem processo, é no sonho: dá quando dá. Com processo e cobrança diária, o resultado vira um <b>motor de crescimento</b> que você controla.</div>
+  </div>
+  <div class="proof reveal">
+    <span class="motor">✦ motor de crescimento</span>
+    <div class="chart-legend">
+      <b><span class="sw" style="background:var(--bad)"></span> Sem processo</b>
+      <b><span class="sw" style="background:var(--gold)"></span> Com processo</b>
+    </div>
+    <svg class="chart" viewBox="0 0 640 280" role="img" aria-label="Gráfico: sem processo as vendas sobem e descem, com processo viram uma linha que cresce">
       <g stroke="var(--line)" stroke-width="1">
         <line x1="0" y1="66" x2="640" y2="66"/><line x1="0" y1="132" x2="640" y2="132"/><line x1="0" y1="198" x2="640" y2="198"/><line x1="0" y1="264" x2="640" y2="264"/>
       </g>
@@ -318,8 +387,13 @@ body.js .reveal.in{opacity:1;transform:none}
 </div></section>
 
 <section class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">Nada de teoria de prateleira</span>
-  <h2 class="reveal" style="margin-top:8px">Aqui é <span class="gold-text">mão na massa.</span></h2>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">Nada de teoria de prateleira</span>
+      <h2 class="reveal" style="margin-top:8px">Aqui é <span class="gold-text">mão na massa.</span></h2>
+    </div>
+    <div class="support reveal">Você não sai com um caderno cheio de ideia. <b>Você sai com a operação rodando.</b></div>
+  </div>
   <div class="grid c3">
     <div class="card reveal">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
@@ -340,16 +414,20 @@ body.js .reveal.in{opacity:1;transform:none}
 </div></section>
 
 <section class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">O diferencial que ninguém copia</span>
-  <h2 class="reveal" style="margin-top:8px">Um <span class="gold-text">software</span> acompanhando o seu time.</h2>
-  <p class="kicker reveal">A sua empresa ganha o próprio ambiente d'O Protocolo Comercial. A cobrança é sobre o número na tela.</p>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">O diferencial que ninguém copia</span>
+      <h2 class="reveal" style="margin-top:8px">Um <span class="gold-text">software</span> acompanhando o seu time.</h2>
+    </div>
+    <div class="support reveal">A sua empresa ganha o próprio ambiente d'O Protocolo Comercial. <b>A cobrança é sobre o número na tela.</b></div>
+  </div>
   <div class="grid c2">
-    <div class="card reveal">
+    <div class="card fly L">
       <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 18v3M16 18v3M6 21h12"/></svg></span>
       <h3>A empresa organizada por dentro</h3>
       <ul class="type-list"><li>CRM com funis de SDR, Closer e CS</li><li>Cadências e régua de follow-up prontas</li><li>Scripts e matriz de objeções pra plugar</li><li>Academia com 122 aulas e certificação</li></ul>
     </div>
-    <div class="card reveal">
+    <div class="card fly R">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-9"/><path d="M21 7v5h-5"/></svg></span>
       <h3>Cobrança sobre número real</h3>
       <ul class="type-list"><li>A gente vê quem ligou e quem parou</li><li>A conversa semanal é sobre o dado da tela</li><li>Você aplica no mesmo dia, com o time</li><li>No fim do mês dá pra provar o que mudou</li></ul>
@@ -357,23 +435,41 @@ body.js .reveal.in{opacity:1;transform:none}
   </div>
 </div></section>
 
-<section class="dinner"><div class="wrap narrow">
-  <svg class="candle reveal" viewBox="0 0 48 48" fill="none"><path d="M24 6c3 4 1 7-1 9-3-2-2-6 1-9z" fill="var(--gold)"/><path d="M24 15c2 3 0 5-1 6-2-1-2-4 1-6z" fill="#f6e4ad"/><rect x="19" y="20" width="10" height="22" rx="2" fill="url(#cg)"/><defs><linearGradient id="cg" x1="19" y1="20" x2="29" y2="42"><stop stop-color="#efe0b4"/><stop offset="1" stop-color="#b4882c"/></linearGradient></defs></svg>
-  <span class="eyebrow reveal" style="display:block;text-align:center">A experiência</span>
-  <h2 class="reveal" style="margin-top:8px">Um jantar por mês que já vale o ano.</h2>
-  <p class="lead reveal">Na casa do Felipe, no Lago Norte. Chef, palestra e uma mesa de donos. A maioria te manda um link. A Cúpula te senta à mesa.</p>
+<section class="dinner"><div class="wrap">
+  <div class="dinner-hero reveal">
+    <img src="img/jantar-prato.jpg" alt="Prato servido em um jantar à luz de velas" loading="lazy">
+    <div class="cap">
+      <span class="eyebrow">A experiência</span>
+      <h2>Um jantar por mês que, sozinho, já vale o ano.</h2>
+      <p>Na casa do Felipe, no Lago Norte. Chef renomado, palestra de vendas e uma mesa de donos no seu nível. A maioria dos masterminds te manda um link. A Cúpula te senta à mesa.</p>
+    </div>
+  </div>
   <div class="dinner-grid">
-    <div class="dcard reveal"><span class="em">🍷</span><h3>Chef renomado</h3><p>Um jantar à altura da mesa. Começa no prato.</p></div>
-    <div class="dcard reveal"><span class="em">🎤</span><h3>Palestra do Felipe</h3><p>Conteúdo exclusivo a cada jantar.</p></div>
-    <div class="dcard reveal"><span class="em">🤝</span><h3>Mesa de donos</h3><p>Dono fecha negócio com dono.</p></div>
+    <div class="dcard fly L">
+      <div class="thumb"><img src="img/chef.jpg" alt="Chef preparando o prato" loading="lazy"><span class="tg">Chef renomado</span></div>
+      <div class="body">Um jantar à altura da mesa, não um coffee break. A experiência começa no prato.</div>
+    </div>
+    <div class="dcard fly U">
+      <div class="thumb"><img src="img/palestra.jpg" alt="Palestra de vendas no palco" loading="lazy"><span class="tg">Palestra do Felipe</span></div>
+      <div class="body">Um conteúdo exclusivo a cada jantar, que você não vê em lugar nenhum.</div>
+    </div>
+    <div class="dcard fly R">
+      <div class="thumb"><img src="img/ambiente.jpg" alt="Ambiente do jantar" loading="lazy"><span class="tg">Mesa de donos</span></div>
+      <div class="body">Networking de verdade, com gente que decide. Dono fecha negócio com dono.</div>
+    </div>
   </div>
   <p class="guest reveal">Cada membro pode <b>levar um convidado</b>, e o convidado pode fechar a vaga ali na mesa.</p>
   <p class="place reveal">Lago Norte · Brasília · poucas cadeiras por mês.</p>
 </div></section>
 
 <section class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">Toda semana, todo mês, todo dia</span>
-  <h2 class="reveal" style="margin-top:8px">Sempre <span class="gold-text">tem entrega.</span></h2>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">Toda semana, todo mês, todo dia</span>
+      <h2 class="reveal" style="margin-top:8px">Sempre <span class="gold-text">tem entrega.</span></h2>
+    </div>
+    <div class="support reveal">Não é um curso pra assistir sozinho. É entrega o tempo todo, com o seu time junto.</div>
+  </div>
   <div class="marq reveal">
     <div class="marq-track">
       <span class="pill2"><span class="d"></span> Aula ao vivo toda quarta</span>
@@ -381,38 +477,55 @@ body.js .reveal.in{opacity:1;transform:none}
       <span class="pill2"><span class="d"></span> Supervisão diária do time</span>
       <span class="pill2"><span class="d"></span> 1:1 mensal com o Felipe</span>
       <span class="pill2"><span class="d"></span> 3 trilhas com certificação</span>
-      <span class="pill2"><span class="d"></span> Jantar mensal na casa do Felipe</span>
-      <span class="pill2"><span class="d"></span> Scripts e cadências prontos</span>
-      <span class="pill2"><span class="d"></span> Matriz de objeções</span>
-      <span class="pill2"><span class="d"></span> Calculadora de meta</span>
+      <span class="pill2"><span class="d"></span> Jantar mensal no Lago Norte</span>
       <span class="pill2"><span class="d"></span> Aula ao vivo toda quarta</span>
       <span class="pill2"><span class="d"></span> Hot seat do seu caso real</span>
       <span class="pill2"><span class="d"></span> Supervisão diária do time</span>
       <span class="pill2"><span class="d"></span> 1:1 mensal com o Felipe</span>
       <span class="pill2"><span class="d"></span> 3 trilhas com certificação</span>
-      <span class="pill2"><span class="d"></span> Jantar mensal na casa do Felipe</span>
+      <span class="pill2"><span class="d"></span> Jantar mensal no Lago Norte</span>
+    </div>
+  </div>
+  <div class="marq rev reveal" style="margin-top:12px">
+    <div class="marq-track">
       <span class="pill2"><span class="d"></span> Scripts e cadências prontos</span>
       <span class="pill2"><span class="d"></span> Matriz de objeções</span>
       <span class="pill2"><span class="d"></span> Calculadora de meta</span>
+      <span class="pill2"><span class="d"></span> Playbook por cargo</span>
+      <span class="pill2"><span class="d"></span> Relatório de atividade</span>
+      <span class="pill2"><span class="d"></span> Certificação por trilha</span>
+      <span class="pill2"><span class="d"></span> Scripts e cadências prontos</span>
+      <span class="pill2"><span class="d"></span> Matriz de objeções</span>
+      <span class="pill2"><span class="d"></span> Calculadora de meta</span>
+      <span class="pill2"><span class="d"></span> Playbook por cargo</span>
+      <span class="pill2"><span class="d"></span> Relatório de atividade</span>
+      <span class="pill2"><span class="d"></span> Certificação por trilha</span>
     </div>
   </div>
 </div></section>
 
 <section class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">Pré-requisitos</span>
-  <h2 class="reveal" style="margin-top:8px">Não é <span class="gold-text">pra todo mundo.</span></h2>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">Pré-requisitos</span>
+      <h2 class="reveal" style="margin-top:8px">Não é <span class="gold-text">pra todo mundo.</span></h2>
+    </div>
+    <div class="support reveal">Pra funcionar, tem que ter o que supervisionar e cobrar. <b>Sem isso, não passa.</b></div>
+  </div>
   <div class="fit-grid">
     <div class="fit yes reveal">
       <div class="tt">✓ É pra você se</div>
+      <p class="sub">precisa marcar sim em todas</p>
       <ul class="type-list">
         <li>Já tem time comercial (SDR e closer ou vendedor externo)</li>
         <li>Tem gerente comercial dedicado, olhando vendas todo dia</li>
-        <li>Tem geração de demanda constante (tráfego, evento)</li>
+        <li>Tem geração de demanda constante, leads entrando todo mês</li>
         <li>Quer resultado e aceita ser cobrado pelo número</li>
       </ul>
     </div>
     <div class="fit no reveal">
       <div class="tt">✕ Ainda não é se</div>
+      <p class="sub">se qualquer uma for verdade, não é a sua hora</p>
       <ul class="type-list no">
         <li>Você não tem time de vendas</li>
         <li>Não tem gerente comercial dedicado</li>
@@ -425,27 +538,42 @@ body.js .reveal.in{opacity:1;transform:none}
 </div></section>
 
 <section id="vaga" class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">A turma fundadora</span>
-  <h2 class="reveal" style="margin-top:8px">O <span class="gold-text">menor preço</span> que vai existir.</h2>
-  <p class="kicker reveal">Vagas limitadas, apresentadas no jantar. O fundador trava uma condição que não volta. O valor eu mostro na conversa.</p>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">A turma fundadora</span>
+      <h2 class="reveal" style="margin-top:8px">O <span class="gold-text">menor preço</span> que vai existir.</h2>
+    </div>
+    <div class="support reveal">Vagas limitadas, apresentadas no jantar. O fundador trava uma condição que não volta. <b>O valor eu mostro na conversa.</b></div>
+  </div>
   <div class="founder reveal">
-    <span class="pill">Vaga de fundador · vagas limitadas</span>
-    <h3>Você entra pela porta que fecha primeiro.</h3>
-    <ul class="type-list">
-      <li>Sistema O Protocolo Comercial pra empresa toda</li>
-      <li>Aula toda quarta + jantar mensal no Lago Norte</li>
-      <li>3 trilhas com certificação (equipe, gestor, liderança)</li>
-      <li>Supervisão diária + 1:1 mensal</li>
-      <li>Condição de fundador travada, que não volta</li>
-    </ul>
-    <a class="btn block" style="margin-top:20px" href="https://wa.me/5561999999999?text=Ol%C3%A1%20Felipe%2C%20quero%20me%20candidatar%20%C3%A0%20turma%20fundadora%20da%20C%C3%BApula." target="_blank" rel="noopener">Quero me candidatar <span class="arw">→</span></a>
+    <div>
+      <span class="pill">Vaga de fundador · vagas limitadas</span>
+      <h3>Você entra pela porta que fecha primeiro.</h3>
+      <ul class="type-list">
+        <li>Sistema O Protocolo Comercial pra empresa toda</li>
+        <li>Aula toda quarta + jantar mensal no Lago Norte</li>
+        <li>3 trilhas com certificação (equipe, gestor, liderança)</li>
+        <li>Supervisão diária do time + 1:1 mensal</li>
+        <li>Condição de fundador travada, que não volta</li>
+      </ul>
+    </div>
+    <div class="cta-panel">
+      <div class="mini-l">Candidatura direto comigo, no WhatsApp</div>
+      <a class="btn block" href="https://wa.me/5561999999999?text=Ol%C3%A1%20Felipe%2C%20quero%20me%20candidatar%20%C3%A0%20turma%20fundadora%20da%20C%C3%BApula." target="_blank" rel="noopener">Quero me candidatar <span class="arw">→</span></a>
+      <div class="seats" style="justify-content:center;margin-top:14px"><span class="pulse"></span> Poucas vagas</div>
+    </div>
   </div>
   <div class="anchor-note reveal">Montar tudo isso sozinho custa caro e leva anos. A condição de fundador <b>some quando a turma fechar</b>.</div>
 </div></section>
 
 <section id="como" class="sec-line"><div class="wrap">
-  <span class="eyebrow reveal">Como entrar</span>
-  <h2 class="reveal" style="margin-top:8px">A porta é o <span class="gold-text">jantar.</span></h2>
+  <div class="sec-head">
+    <div>
+      <span class="eyebrow reveal">Como entrar</span>
+      <h2 class="reveal" style="margin-top:8px">A porta é o <span class="gold-text">jantar.</span></h2>
+    </div>
+    <div class="support reveal">Turma pequena. Só entra quem encaixa, e quem fecha na mesa já começa na semana seguinte.</div>
+  </div>
   <div class="steps">
     <div class="step reveal"><h3>Candidatura</h3><p>Você chama no WhatsApp e conta da sua empresa.</p></div>
     <div class="step reveal"><h3>Conversa</h3><p>Vejo se encaixa, e aí te mostro o valor.</p></div>
@@ -462,10 +590,10 @@ body.js .reveal.in{opacity:1;transform:none}
   </div>
 </div></section>
 
-<section class="sec-line"><div class="wrap narrow">
+<section class="sec-line"><div class="wrap">
   <span class="eyebrow reveal">Perguntas rápidas</span>
   <h2 class="reveal" style="margin-top:8px">Antes de se candidatar</h2>
-  <div class="reveal">
+  <div class="reveal" style="margin-top:18px">
     <details><summary>Quanto custa?</summary><p>O valor eu apresento na conversa e no jantar. A turma fundadora entra pela menor condição que vai existir, e ela não volta depois que a turma fechar.</p></details>
     <details><summary>Preciso levar meu time?</summary><p>É pensado pra empresa. As trilhas e o sistema são pro time todo. Você participa das aulas e dos jantares.</p></details>
     <details><summary>Quanto tempo toma?</summary><p>Uma manhã por semana, na quarta. O resto é a sua operação rodando no sistema com acompanhamento.</p></details>
@@ -480,9 +608,8 @@ body.js .reveal.in{opacity:1;transform:none}
 <script>
 document.body.classList.add("js");
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-/* reveal genérico */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.14});
-document.querySelectorAll(".reveal, .chart .draw, .proof .cristal, .chart .spark, .bars26").forEach(function(el){io.observe(el);});
+document.querySelectorAll(".reveal, .fly, .chart .draw, .proof .motor, .chart .spark, .chart26").forEach(function(el){io.observe(el);});
 /* contadores */
 function animateCount(el){
   var end=parseFloat(el.getAttribute("data-count"))||0, pre=el.getAttribute("data-prefix")||"", suf=el.getAttribute("data-suffix")||"", t0=null, dur=1100;
@@ -491,16 +618,16 @@ function animateCount(el){
 }
 var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);co.unobserve(e.target);}});},{threshold:.5});
 document.querySelectorAll("[data-count]").forEach(function(el){co.observe(el);});
-/* chips que surgem (um a um) */
+/* chips do mockup */
 var chipObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var c=e.target.querySelectorAll(".chip");c.forEach(function(ch,i){setTimeout(function(){ch.classList.add("in");},500+i*650);});chipObs.unobserve(e.target);}});},{threshold:.3});
 document.querySelectorAll("[data-chips]").forEach(function(el){chipObs.observe(el);});
-/* stagger (ex.: o que você quer pra 2027) */
-var stObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=e.target.querySelectorAll(".w");k.forEach(function(w,i){setTimeout(function(){w.classList.add("in");},i*160);});stObs.unobserve(e.target);}});},{threshold:.3});
+/* stagger (want 2027) */
+var stObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=e.target.querySelectorAll(".w");k.forEach(function(w,i){setTimeout(function(){w.classList.add("in");},i*170);});stObs.unobserve(e.target);}});},{threshold:.3});
 document.querySelectorAll("[data-stagger]").forEach(function(el){stObs.observe(el);});
-/* listas que entram linha a linha */
-var liObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var li=e.target.querySelectorAll("li");li.forEach(function(l,i){setTimeout(function(){l.classList.add("in");},i*140);});liObs.unobserve(e.target);}});},{threshold:.3});
+/* listas linha a linha */
+var liObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var li=e.target.querySelectorAll("li");li.forEach(function(l,i){setTimeout(function(){l.classList.add("in");},i*140);});liObs.unobserve(e.target);}});},{threshold:.25});
 document.querySelectorAll("ul.type-list").forEach(function(el){liObs.observe(el);});
-/* efeito de digitação (títulos-chave) */
+/* digitação */
 function typeEl(el){
   var txt=el.getAttribute("data-_t"), d=parseInt(el.getAttribute("data-delay")||"0",10), i=0;
   setTimeout(function(){
@@ -510,12 +637,12 @@ function typeEl(el){
 }
 var tyObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){typeEl(e.target);tyObs.unobserve(e.target);}});},{threshold:.7});
 document.querySelectorAll("[data-type]").forEach(function(el){el.setAttribute("data-_t",el.textContent); if(!reduce){el.textContent="";tyObs.observe(el);}});
-/* fallback: mostra tudo se o observer não disparar */
+/* fallback */
 setTimeout(function(){
-  document.querySelectorAll(".reveal:not(.in)").forEach(function(el){el.classList.add("in");});
+  document.querySelectorAll(".reveal:not(.in),.fly:not(.in)").forEach(function(el){el.classList.add("in");});
   document.querySelectorAll(".chip:not(.in),.want .w:not(.in),ul.type-list li:not(.in)").forEach(function(el){el.classList.add("in");});
   document.querySelectorAll("[data-type]").forEach(function(el){if(el.textContent===""){el.textContent=el.getAttribute("data-_t");}});
-},3200);
+},3400);
 </script>
 </body>
 </html>
