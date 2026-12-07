@@ -220,6 +220,17 @@ svg.chart{width:100%;height:auto;display:block}
 .fit.yes ul.type-list li:nth-child(4)::before{animation-delay:1.26s}
 @keyframes dpulse{0%,100%{box-shadow:0 0 0 0 var(--gold-glow);transform:rotate(45deg) scale(.85)}50%{box-shadow:0 0 0 8px rgba(227,193,115,0);transform:rotate(45deg) scale(1.2)}}
 @keyframes litpulse{0%,100%{background:rgba(227,193,115,.04);color:var(--soft);box-shadow:inset 3px 0 0 rgba(227,193,115,.2)}50%{background:rgba(227,193,115,.24);color:#fff4d8;box-shadow:inset 3px 0 0 var(--gold),0 0 22px -6px var(--gold-glow)}}
+.fit.no ul.type-list li{font-weight:700;border-top:0;margin-top:8px;border-radius:11px;padding:11px 14px 11px 32px;animation:litpulse-red 1.7s ease-in-out infinite}
+.fit.no ul.type-list li:first-child{margin-top:0}
+.fit.no ul.type-list li:nth-child(2){animation-delay:.42s}
+.fit.no ul.type-list li:nth-child(3){animation-delay:.84s}
+.fit.no ul.type-list li:nth-child(4){animation-delay:1.26s}
+.fit.no ul.type-list li::before{left:12px;animation:dpulse-red 1.7s ease-in-out infinite}
+.fit.no ul.type-list li:nth-child(2)::before{animation-delay:.42s}
+.fit.no ul.type-list li:nth-child(3)::before{animation-delay:.84s}
+.fit.no ul.type-list li:nth-child(4)::before{animation-delay:1.26s}
+@keyframes dpulse-red{0%,100%{box-shadow:0 0 0 0 rgba(224,119,90,.5)}50%{box-shadow:0 0 0 8px rgba(224,119,90,0)}}
+@keyframes litpulse-red{0%,100%{background:rgba(224,119,90,.05);color:var(--soft);box-shadow:inset 3px 0 0 rgba(224,119,90,.22)}50%{background:rgba(224,119,90,.22);color:#ffd9cc;box-shadow:inset 3px 0 0 var(--bad),0 0 22px -6px rgba(224,119,90,.5)}}
 .fit-note{margin-top:18px;color:var(--soft);font-size:15.5px;max-width:54ch}
 .fit-note b{color:var(--gold)}
 /* VAGA */
@@ -444,9 +455,9 @@ body.js .reveal.in{opacity:1;transform:none}
   <div class="dinner-hero reveal">
     <img src="img/jantar-prato.jpg" alt="Prato servido em um jantar à luz de velas" loading="lazy">
     <div class="cap">
-      <span class="eyebrow">A experiência</span>
+      <span class="eyebrow">Muito além do combinado</span>
       <h2>Um jantar por mês que, sozinho, já vale o ano.</h2>
-      <p>Um jantar em local a ser escolhido, com chef renomado, palestras imperdíveis sobre vendas e assuntos relevantes, e uma mesa de donos no seu nível. A maioria dos masterminds te manda um link. A Cúpula te senta à mesa.</p>
+      <p>Um jantar em local a ser escolhido, com chef renomado, palestras imperdíveis sobre vendas e assuntos relevantes, e uma mesa de donos no seu nível. A maioria dos masterminds te manda um link. Aqui, a gente entrega muito mais do que você contrata.</p>
     </div>
   </div>
   <div class="dinner-grid">
@@ -533,8 +544,8 @@ body.js .reveal.in{opacity:1;transform:none}
       <p class="sub">se qualquer uma for verdade, não é a sua hora</p>
       <ul class="type-list no">
         <li>Você não tem time de vendas</li>
-        <li>Não tem gerente comercial dedicado</li>
-        <li>Depende só de indicação e não gera demanda</li>
+        <li>Não tem gerente ou supervisor comercial dedicado</li>
+        <li>Não gera demanda todo dia, por tráfego ou evento</li>
         <li>Procura teoria pra assistir, não pra executar</li>
       </ul>
     </div>
