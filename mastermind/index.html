@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cúpula · O Protocolo Comercial</title>
-<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Implanta o processo comercial, treina o seu time, cobra o número todo dia e entrega resultado. Aula toda semana e jantar todo mês na casa do Felipe. Turma fundadora, vagas limitadas, 23 de janeiro de 2027.">
+<meta name="description" content="Cúpula, o mastermind de vendas d'O Protocolo Comercial. Implanta o processo comercial, treina o seu time, cobra o número todo dia e entrega resultado comprovado. Aula toda semana e jantar todo mês com chef renomado. Turma fundadora, vagas limitadas, 23 de janeiro de 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -209,12 +209,16 @@ svg.chart{width:100%;height:auto;display:block}
 .fit .tt{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:21px;font-weight:600;margin-bottom:6px}
 .fit.yes .tt{color:var(--gold)}.fit.no .tt{color:var(--bad)}
 .fit .sub{color:var(--muted);font-size:13px;margin:0 0 4px}
-.fit.yes ul.type-list li{font-weight:600}
-.fit.yes ul.type-list li::before{animation:dpulse 1.8s ease-in-out infinite}
-.fit.yes ul.type-list li:nth-child(2)::before{animation-delay:.35s}
-.fit.yes ul.type-list li:nth-child(3)::before{animation-delay:.7s}
-.fit.yes ul.type-list li:nth-child(4)::before{animation-delay:1.05s}
-@keyframes dpulse{0%,100%{box-shadow:0 0 0 0 var(--gold-glow)}50%{box-shadow:0 0 0 6px rgba(227,193,115,0)}}
+.fit.yes ul.type-list li{font-weight:700;border-radius:10px;padding-left:30px;padding-right:12px;animation:litpulse 2.4s ease-in-out infinite}
+.fit.yes ul.type-list li:nth-child(2){animation-delay:.6s}
+.fit.yes ul.type-list li:nth-child(3){animation-delay:1.2s}
+.fit.yes ul.type-list li:nth-child(4){animation-delay:1.8s}
+.fit.yes ul.type-list li::before{left:10px;animation:dpulse 2.4s ease-in-out infinite}
+.fit.yes ul.type-list li:nth-child(2)::before{animation-delay:.6s}
+.fit.yes ul.type-list li:nth-child(3)::before{animation-delay:1.2s}
+.fit.yes ul.type-list li:nth-child(4)::before{animation-delay:1.8s}
+@keyframes dpulse{0%,100%{box-shadow:0 0 0 0 var(--gold-glow)}50%{box-shadow:0 0 0 7px rgba(227,193,115,0)}}
+@keyframes litpulse{0%,100%{background:transparent;color:var(--ink)}50%{background:rgba(227,193,115,.14);color:#f6e4ad}}
 .fit-note{margin-top:18px;color:var(--soft);font-size:15.5px;max-width:54ch}
 .fit-note b{color:var(--gold)}
 /* VAGA */
@@ -272,7 +276,7 @@ body.js .reveal.in{opacity:1;transform:none}
   <div class="hero-grid">
     <div>
       <span class="seal reveal"><span class="pulse"></span> Turma fundadora · vagas limitadas · 23 jan 2027</span>
-      <h1 class="reveal" style="margin-top:18px">Vendas no grito viram <span class="gold-text">vendas previsíveis.</span></h1>
+      <h1 class="reveal" style="margin-top:18px">Vender deixa de ser sorte e vira <span class="gold-text">processo.</span></h1>
       <p class="lead reveal">O mastermind que implanta o processo, treina o seu time, cobra o número todo dia e entrega resultado.</p>
       <span class="badge-ok reveal">✓ Método comprovado em várias empresas</span>
       <div class="cta-row reveal">
@@ -350,17 +354,17 @@ body.js .reveal.in{opacity:1;transform:none}
 <section class="sec-line"><div class="wrap">
   <span class="eyebrow reveal">Você já viveu isso</span>
   <div class="pain-grid">
-    <p class="pain-quote reveal gold-text">Você já comprou curso online, pagou caro, assistiu tudo. E nada mudou.</p>
+    <p class="pain-quote reveal gold-text">Você já comprou curso online, pagou caro, assistiu tudo. E nada mudou?</p>
     <p class="pain-expl reveal">Você anotou página por página, voltou animado pra empresa e, na correria, <b>nada foi pra prática</b>. O conteúdo era bom, mas ninguém implantou, ninguém acompanhou e ninguém cobrou. Resultado: você pagou pela informação e <b>ficou sozinho com ela</b>.</p>
   </div>
   <div class="mini-cards">
-    <div class="mini-card reveal">A aula ficava gravada. <b>No dia a dia, você estava por conta própria.</b></div>
-    <div class="mini-card reveal">O grupo <b>esfriou em três semanas</b> e virou figurinha e bom dia.</div>
-    <div class="mini-card reveal">Ninguém olhou o número do seu time. <b>A conta chegou, o resultado não.</b></div>
+    <div class="mini-card reveal">A aula ficava gravada. <b>Ninguém te cobrava, você não tinha meta pra bater.</b></div>
+    <div class="mini-card reveal">Tinha conteúdo bom, <b>mas não tinha método pra seguir no dia a dia.</b></div>
+    <div class="mini-card reveal"><b>Ninguém implantou, ninguém acompanhou.</b> Você pagou e não teve retorno.</div>
   </div>
 </div></section>
 
-<section id="metodo" class="sec-line"><div class="wrap">
+<section class="sec-line"><div class="wrap">
   <div class="sec-head">
     <div>
       <span class="eyebrow reveal">A virada</span>
@@ -386,7 +390,7 @@ body.js .reveal.in{opacity:1;transform:none}
   </div>
 </div></section>
 
-<section class="sec-line"><div class="wrap">
+<section id="metodo" class="sec-line"><div class="wrap">
   <div class="sec-head">
     <div>
       <span class="eyebrow reveal">Nada de teoria de prateleira</span>
@@ -417,9 +421,9 @@ body.js .reveal.in{opacity:1;transform:none}
   <div class="sec-head">
     <div>
       <span class="eyebrow reveal">O diferencial que ninguém copia</span>
-      <h2 class="reveal" style="margin-top:8px">Um <span class="gold-text">software</span> acompanhando o seu time.</h2>
+      <h2 class="reveal" style="margin-top:8px">Processo montado e <span class="gold-text">acompanhado</span> com o seu time.</h2>
     </div>
-    <div class="support reveal">A sua empresa ganha o próprio ambiente d'O Protocolo Comercial. <b>A cobrança é sobre o número na tela.</b></div>
+    <div class="support reveal">A empresa fica organizada por dentro e a cobrança é sobre <b>o número real</b>, todo dia, até virar resultado.</div>
   </div>
   <div class="grid c2">
     <div class="card fly L">
@@ -441,7 +445,7 @@ body.js .reveal.in{opacity:1;transform:none}
     <div class="cap">
       <span class="eyebrow">A experiência</span>
       <h2>Um jantar por mês que, sozinho, já vale o ano.</h2>
-      <p>Na casa do Felipe, no Lago Norte. Chef renomado, palestra de vendas e uma mesa de donos no seu nível. A maioria dos masterminds te manda um link. A Cúpula te senta à mesa.</p>
+      <p>Um jantar em local a ser escolhido, com chef renomado, palestras imperdíveis sobre vendas e assuntos relevantes, e uma mesa de donos no seu nível. A maioria dos masterminds te manda um link. A Cúpula te senta à mesa.</p>
     </div>
   </div>
   <div class="dinner-grid">
@@ -450,8 +454,8 @@ body.js .reveal.in{opacity:1;transform:none}
       <div class="body">Um jantar à altura da mesa, não um coffee break. A experiência começa no prato.</div>
     </div>
     <div class="dcard fly U">
-      <div class="thumb"><img src="img/palestra.jpg" alt="Palestra de vendas no palco" loading="lazy"><span class="tg">Palestra do Felipe</span></div>
-      <div class="body">Um conteúdo exclusivo a cada jantar, que você não vê em lugar nenhum.</div>
+      <div class="thumb"><img src="img/palestra.jpg" alt="Palestra de vendas no palco" loading="lazy"><span class="tg">Palestras imperdíveis</span></div>
+      <div class="body">Conteúdo de vendas e assuntos relevantes a cada jantar, que você não vê em lugar nenhum.</div>
     </div>
     <div class="dcard fly R">
       <div class="thumb"><img src="img/ambiente.jpg" alt="Ambiente do jantar" loading="lazy"><span class="tg">Mesa de donos</span></div>
@@ -459,7 +463,7 @@ body.js .reveal.in{opacity:1;transform:none}
     </div>
   </div>
   <p class="guest reveal">Cada membro pode <b>levar um convidado</b>, e o convidado pode fechar a vaga ali na mesa.</p>
-  <p class="place reveal">Lago Norte · Brasília · poucas cadeiras por mês.</p>
+  <p class="place reveal">Local a ser escolhido · poucas cadeiras por mês.</p>
 </div></section>
 
 <section class="sec-line"><div class="wrap">
@@ -477,13 +481,13 @@ body.js .reveal.in{opacity:1;transform:none}
       <span class="pill2"><span class="d"></span> Supervisão diária do time</span>
       <span class="pill2"><span class="d"></span> 1:1 mensal com o Felipe</span>
       <span class="pill2"><span class="d"></span> 3 trilhas com certificação</span>
-      <span class="pill2"><span class="d"></span> Jantar mensal no Lago Norte</span>
+      <span class="pill2"><span class="d"></span> Jantar mensal com chef renomado</span>
       <span class="pill2"><span class="d"></span> Aula ao vivo toda quarta</span>
       <span class="pill2"><span class="d"></span> Hot seat do seu caso real</span>
       <span class="pill2"><span class="d"></span> Supervisão diária do time</span>
       <span class="pill2"><span class="d"></span> 1:1 mensal com o Felipe</span>
       <span class="pill2"><span class="d"></span> 3 trilhas com certificação</span>
-      <span class="pill2"><span class="d"></span> Jantar mensal no Lago Norte</span>
+      <span class="pill2"><span class="d"></span> Jantar mensal com chef renomado</span>
     </div>
   </div>
   <div class="marq rev reveal" style="margin-top:12px">
@@ -551,7 +555,7 @@ body.js .reveal.in{opacity:1;transform:none}
       <h3>Você entra pela porta que fecha primeiro.</h3>
       <ul class="type-list">
         <li>Sistema O Protocolo Comercial pra empresa toda</li>
-        <li>Aula toda quarta + jantar mensal no Lago Norte</li>
+        <li>Aula toda quarta + jantar mensal com chef renomado</li>
         <li>3 trilhas com certificação (equipe, gestor, liderança)</li>
         <li>Supervisão diária do time + 1:1 mensal</li>
         <li>Condição de fundador travada, que não volta</li>
@@ -577,7 +581,7 @@ body.js .reveal.in{opacity:1;transform:none}
   <div class="steps">
     <div class="step reveal"><h3>Candidatura</h3><p>Você chama no WhatsApp e conta da sua empresa.</p></div>
     <div class="step reveal"><h3>Conversa</h3><p>Vejo se encaixa, e aí te mostro o valor.</p></div>
-    <div class="step reveal"><h3>O jantar</h3><p>23 de janeiro de 2027, no Lago Norte.</p></div>
+    <div class="step reveal"><h3>O jantar</h3><p>23 de janeiro de 2027, em local a definir.</p></div>
     <div class="step reveal"><h3>Fundador</h3><p>Fechando ali, trava a condição e começa já.</p></div>
   </div>
   <div class="final reveal">
@@ -602,7 +606,7 @@ body.js .reveal.in{opacity:1;transform:none}
 </div></section>
 
 <footer class="foot"><div class="wrap">
-  <strong class="gold-text">Cúpula</strong> · mastermind de vendas d'O Protocolo Comercial · lançamento 23 de janeiro de 2027, no Lago Norte.
+  <strong class="gold-text">Cúpula</strong> · mastermind de vendas d'O Protocolo Comercial · lançamento 23 de janeiro de 2027.
 </div></footer>
 
 <script>
