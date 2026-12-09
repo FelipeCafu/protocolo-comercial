@@ -2698,6 +2698,17 @@
 
 <body>
 
+    <style>
+    /* botão da capa */
+    .capa__mm{margin-top:24px}
+    .capa__mm-link{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;border:1px solid var(--orange);border-radius:999px;padding:13px 22px;background:var(--orange-subtle);transition:background .16s ease,transform .14s ease,box-shadow .16s ease}
+    .capa__mm-link .arw{color:var(--orange);font-size:15px;transition:transform .14s ease}
+    .capa__mm-link b{color:var(--orange)}
+    .capa__mm-link:hover{background:var(--orange-muted);transform:translateY(-2px);box-shadow:0 14px 34px -14px var(--orange-glow)}
+    .capa__mm-link:hover .arw{transform:translateX(4px)}
+    @media(max-width:768px){.capa__mm-link{font-size:10px;padding:11px 16px;letter-spacing:.08em}}
+    </style>
+
     <!-- MATRIX RAIN CANVAS -->
     <canvas id="matrixCanvas"></canvas>
 
@@ -2843,6 +2854,9 @@
                                 </svg></span>
                             100% AO VIVO
                         </span>
+                    </div>
+                    <div class="capa__mm reveal reveal-delay-5">
+                        <a href="mastermind/" class="capa__mm-link">Conheça a <b>Cúpula</b>, o mastermind de vendas <span class="arw">→</span></a>
                     </div>
                 </div>
 
@@ -3924,6 +3938,9 @@
   .pc-header__nav{display:flex;gap:10px;align-items:center;flex:none;pointer-events:auto}
   .pc-header__nav a{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;text-decoration:none;border:1px solid rgba(255,107,43,.6);background:rgba(255,107,43,.2);transition:.15s;white-space:nowrap;cursor:pointer}
   .pc-header__nav a:hover{background:#FF6B2B;border-color:#FF6B2B;color:#120a05}
+  .pc-header__mm{color:#1a0f06!important;border-color:#FF8A4C!important;background:linear-gradient(180deg,#FF8A4C,#FF6B2B 62%,#CC5522)!important;box-shadow:0 8px 22px -8px rgba(255,107,43,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+  .pc-header__mm:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  @media(max-width:640px){.pc-header__mm .mm-ext{display:none}}
   @media(max-width:640px){.pc-header{padding:10px 40px 10px 16px}.pc-header__nav{gap:7px}.pc-header__nav a{padding:9px 14px;font-size:12px}}
   .pc-quizbtn{font:inherit;font-weight:700;font-size:12.5px;letter-spacing:.02em;color:#fff;background:#EE5A24;border:0;border-radius:30px;padding:9px 18px;cursor:pointer;transition:.2s;text-transform:uppercase}
   .pc-quizbtn:hover{transform:translateY(-1px);filter:brightness(1.08)}
@@ -3970,6 +3987,7 @@
 <header class="pc-header">
   <a href="#" class="pc-header__logo"><img src="brandlogo.png" alt="O Protocolo Comercial"></a>
   <nav class="pc-header__nav">
+    <a href="mastermind/" class="pc-header__mm" title="Cúpula, o mastermind de vendas">✦ <span class="lbl">Cúpula<span class="mm-ext"> · Mastermind</span></span></a>
     <a href="consultorias/" title="Área de Consultorias">🎯 <span class="lbl">Consultorias</span></a>
   </nav>
 </header>
