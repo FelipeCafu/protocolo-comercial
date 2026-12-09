@@ -45,6 +45,12 @@ nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 
 nav.top .wrap{display:flex;align-items:center;height:62px;gap:14px}
 .brand{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.01em;white-space:nowrap}
 .brand b{color:var(--gold)}
+.back-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;color:var(--soft);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;transition:border-color .15s ease,color .15s ease;white-space:nowrap}
+.back-link:hover{border-color:var(--gold);color:var(--gold)}
+.back-link .arw-l{transition:transform .14s ease}
+.back-link:hover .arw-l{transform:translateX(-3px)}
+nav.top .wrap .brand{margin-left:4px}
+@media(max-width:620px){.back-link .bl-full{display:none}.back-link{padding:8px 12px}.brand{font-size:15px}}
 nav .cta-sm{margin-left:auto}
 nav .cta-sm a{font-size:14.5px;padding:11px 20px}
 /* HERO */
@@ -280,7 +286,8 @@ body.js .reveal.in{opacity:1;transform:none}
 <div class="aura"></div><div class="grain"></div>
 
 <nav class="top"><div class="wrap">
-  <span class="brand">Cúpula <b>· Protocolo Comercial</b></span>
+  <a class="back-link" href="../" title="Voltar para o site d'O Protocolo Comercial"><span class="arw-l">←</span> <span class="bl-full">O Protocolo Comercial</span></a>
+  <span class="brand">Cúpula <b>· Mastermind</b></span>
   <span class="cta-sm"><a class="btn" href="https://wa.me/5561999999999?text=Ol%C3%A1%20Felipe%2C%20quero%20me%20candidatar%20%C3%A0%20turma%20fundadora%20da%20C%C3%BApula." target="_blank" rel="noopener">Quero minha vaga <span class="arw">→</span></a></span>
 </div></nav>
 
@@ -618,7 +625,7 @@ body.js .reveal.in{opacity:1;transform:none}
 </div></section>
 
 <footer class="foot"><div class="wrap">
-  <strong class="gold-text">Cúpula</strong> · mastermind de vendas d'O Protocolo Comercial · lançamento 23 de janeiro de 2027.
+  <strong class="gold-text">Cúpula</strong> · mastermind de vendas d'<a href="../" style="color:var(--gold)">O Protocolo Comercial</a> · lançamento 23 de janeiro de 2027.<br><a href="../" style="color:var(--soft);font-weight:700;text-decoration:none;display:inline-block;margin-top:10px">← Voltar para o site do Protocolo</a>
 </div></footer>
 
 <script>
